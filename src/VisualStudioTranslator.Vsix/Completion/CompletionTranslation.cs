@@ -41,13 +41,22 @@ internal sealed class CompletionTranslationListener : IWpfTextViewCreationListen
 
         _watching = true;
         _broker.CompletionTriggered += OnCompletionTriggered;
+        DiagnosticLog.Info(Source, $"Listening to the completion broker, {_broker.GetType().FullName}.");
     }
+
+    private static int _toldTriggered;
 
     private static void OnCompletionTriggered(object sender, CompletionTriggeredEventArgs e)
     {
         try
         {
             ThreadHelper.ThrowIfNotOnUIThread();
+
+            if (Interlocked.Exchange(ref _toldTriggered, 1) == 0)
+            {
+                DiagnosticLog.Info(Source, $"A completion list opened in a view of {e.TextView.TextBuffer.ContentType.TypeName}.");
+            }
+
             _ = new CompletionTranslation(e.CompletionSession);
         }
         catch (Exception ex)
@@ -78,6 +87,7 @@ internal sealed class CompletionTranslation
     private int _generation;
 
     private static int _watchedOnce;
+    private static int _toldDisabled;
 
     // The outcomes already told in the log, by the item source's kind, so each is told once.
     private static readonly HashSet<string> Told = [];
@@ -98,6 +108,14 @@ internal sealed class CompletionTranslation
             await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
 
             _enabled = settings.TranslateTooltips && settings.ResolvedTargetLanguage is not null && !_session.IsDismissed;
+            if (!_enabled && Interlocked.Exchange(ref _toldDisabled, 1) == 0)
+            {
+                DiagnosticLog.Info(
+                    Source,
+                    $"A completion list is not watched: translate tooltips {settings.TranslateTooltips}, " +
+                    $"target language {settings.ResolvedTargetLanguage ?? "none"}, dismissed {_session.IsDismissed}.");
+            }
+
             if (_enabled)
             {
                 if (Interlocked.Exchange(ref _watchedOnce, 1) == 0)
