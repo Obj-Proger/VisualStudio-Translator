@@ -4,6 +4,10 @@
   <Extern href="stdidcmd.h" />
   <Extern href="vsshlids.h" />
 
+  <!-- The image catalogue's names for its pictures, such as Translate: Visual Studio draws them for the theme and the
+       display's scale. -->
+  <Include href="KnownImageIds.vsct" />
+
   <Commands package="guidPackage">
     <Groups>
       <!-- A group of its own at the end of the editor's context menu, set off by a separator. -->
@@ -20,6 +24,8 @@
     <Buttons>
       <Button guid="guidCommandSet" id="ShowTranslator" priority="0x0300" type="Button">
         <Parent guid="guidSHLMainMenu" id="IDG_VS_WNDO_OTRWNDWS1" />
+        <Icon guid="ImageCatalogGuid" id="Translate" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
         <Strings>
           <ButtonText>Translator</ButtonText>
         </Strings>
@@ -27,6 +33,8 @@
 
       <Button guid="guidCommandSet" id="TranslateSelection" priority="0x0100" type="Button">
         <Parent guid="guidCommandSet" id="EditorContextGroup" />
+        <Icon guid="ImageCatalogGuid" id="Translate" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
         <Strings>
           <ButtonText>Translate Selection</ButtonText>
         </Strings>
@@ -35,6 +43,8 @@
       <!-- Disabled until an entry is selected, which TranslatorCommands.cs tells the menu. -->
       <Button guid="guidCommandSet" id="TranslateErrorMessage" priority="0x0100" type="Button">
         <Parent guid="guidCommandSet" id="ErrorListContextGroup" />
+        <Icon guid="ImageCatalogGuid" id="Translate" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
         <Strings>
           <ButtonText>Translate Message</ButtonText>
         </Strings>
