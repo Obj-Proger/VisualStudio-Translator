@@ -491,8 +491,14 @@ internal sealed class LlamaServer : IDisposable
         // running alongside would only make both slower.
         "-np", "1",
         .. place.DeviceArgument is { } device ? new[] { "--device", device } : [],
-        "-ngl", place.GpuLayers.ToString(CultureInfo.InvariantCulture),
+        "-ngl", LayersArgument(place.GpuLayers),
     ];
+
+    // "auto" leaves it to the server to put on the card as many layers as its free memory holds and the rest on the
+    // processor (llama.cpp fits them, on by default). A fixed number fails outright when the model does not fit, as
+    // a larger model does, or a card another program has filled, and the card would then be taken for a broken one.
+    private static string LayersArgument(int gpuLayers) =>
+        gpuLayers >= LlamaCatalog.AllLayers ? "auto" : gpuLayers.ToString(CultureInfo.InvariantCulture);
 
     private async Task WaitUntilReadyAsync(Running running, CancellationToken cancellationToken)
     {

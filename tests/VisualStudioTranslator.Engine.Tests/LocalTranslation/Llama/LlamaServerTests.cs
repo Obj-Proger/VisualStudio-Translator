@@ -18,6 +18,9 @@ public sealed class LlamaServerTests : IDisposable
 
     private const int AllLayers = 999;
 
+    // What the server is told for all the layers: as many as the card holds.
+    private const string Fitted = "auto";
+
     private readonly FakeLauncher _launcher = new();
     private readonly FakeTransport _transport = new();
     private readonly string _verdictPath =
@@ -81,7 +84,7 @@ public sealed class LlamaServerTests : IDisposable
         return index < 0 ? null : arguments[index + 1];
     }
 
-    private static int GpuLayers(ServerStartInfo info) => int.Parse(Argument(info, "-ngl"), CultureInfo.InvariantCulture);
+    private static string GpuLayers(ServerStartInfo info) => Argument(info, "-ngl");
 
     private static string Argument(ServerStartInfo info, string name)
     {
@@ -255,7 +258,7 @@ public sealed class LlamaServerTests : IDisposable
 
         await server.EnsureStartedAsync(Token);
 
-        GpuLayers(_launcher.Started.Single()).Should().Be(0);
+        GpuLayers(_launcher.Started.Single()).Should().Be("0");
         _transport.Checks.Should().Be(0);
     }
 
@@ -266,7 +269,7 @@ public sealed class LlamaServerTests : IDisposable
 
         await server.EnsureStartedAsync(Token);
 
-        GpuLayers(_launcher.Started.Single()).Should().Be(AllLayers);
+        GpuLayers(_launcher.Started.Single()).Should().Be(Fitted);
         _transport.Checks.Should().Be(1);
     }
 
@@ -278,7 +281,7 @@ public sealed class LlamaServerTests : IDisposable
 
         await server.EnsureStartedAsync(Token);
 
-        _launcher.Started.Select(GpuLayers).Should().Equal(AllLayers, 0);
+        _launcher.Started.Select(GpuLayers).Should().Equal(Fitted, "0");
         _launcher.Processes[0].Killed.Should().BeTrue();
         _launcher.Processes[1].Killed.Should().BeFalse();
     }
@@ -291,7 +294,7 @@ public sealed class LlamaServerTests : IDisposable
 
         await server.EnsureStartedAsync(Token);
 
-        _launcher.Started.Select(GpuLayers).Should().Equal(AllLayers, 0);
+        _launcher.Started.Select(GpuLayers).Should().Equal(Fitted, "0");
     }
 
     [Fact]
@@ -302,7 +305,7 @@ public sealed class LlamaServerTests : IDisposable
 
         await server.EnsureStartedAsync(Token);
 
-        _launcher.Started.Select(GpuLayers).Should().Equal(AllLayers, 0);
+        _launcher.Started.Select(GpuLayers).Should().Equal(Fitted, "0");
     }
 
     [Fact]
@@ -315,7 +318,7 @@ public sealed class LlamaServerTests : IDisposable
         server.Stop();
         await server.EnsureStartedAsync(Token);
 
-        _launcher.Started.Select(GpuLayers).Should().Equal(AllLayers, 0, 0);
+        _launcher.Started.Select(GpuLayers).Should().Equal(Fitted, "0", "0");
         _transport.Checks.Should().Be(1);
     }
 
@@ -332,7 +335,7 @@ public sealed class LlamaServerTests : IDisposable
         using LlamaServer second = Server(gpuLayers: AllLayers, verdict: new GpuVerdict(_verdictPath, TimeProvider.System));
         await second.EnsureStartedAsync(Token);
 
-        _launcher.Started.Select(GpuLayers).Should().Equal(AllLayers, 0, 0);
+        _launcher.Started.Select(GpuLayers).Should().Equal(Fitted, "0", "0");
     }
 
     [Fact]
@@ -344,7 +347,7 @@ public sealed class LlamaServerTests : IDisposable
 
         await server.EnsureStartedAsync(Token);
 
-        GpuLayers(_launcher.Started.Single()).Should().Be(AllLayers);
+        GpuLayers(_launcher.Started.Single()).Should().Be(Fitted);
     }
 
     [Fact]
@@ -357,7 +360,7 @@ public sealed class LlamaServerTests : IDisposable
         Func<Task> act = () => server.EnsureStartedAsync(Token);
 
         (await act.Should().ThrowAsync<TranslationProviderException>()).Which.Kind.Should().Be(ProviderFailureKind.Unavailable);
-        _launcher.Started.Select(GpuLayers).Should().Equal(AllLayers, 0);
+        _launcher.Started.Select(GpuLayers).Should().Equal(Fitted, "0");
     }
 
     [Fact]
@@ -372,7 +375,7 @@ public sealed class LlamaServerTests : IDisposable
 
         await server.EnsureStartedAsync(Token);
 
-        GpuLayers(_launcher.Started.Single()).Should().Be(AllLayers);
+        GpuLayers(_launcher.Started.Single()).Should().Be(Fitted);
         File.Exists(_verdictPath).Should().BeFalse();
     }
 
@@ -396,7 +399,7 @@ public sealed class LlamaServerTests : IDisposable
 
         ServerStartInfo info = _launcher.Started.Single();
         Device(info).Should().Be("none");
-        GpuLayers(info).Should().Be(0);
+        GpuLayers(info).Should().Be("0");
     }
 
     [Fact]
@@ -408,7 +411,7 @@ public sealed class LlamaServerTests : IDisposable
 
         ServerStartInfo info = _launcher.Started.Single();
         Device(info).Should().BeNull();
-        GpuLayers(info).Should().Be(AllLayers);
+        GpuLayers(info).Should().Be(Fitted);
     }
 
     [Fact]
@@ -565,7 +568,7 @@ public sealed class LlamaServerTests : IDisposable
         await server.EnsureStartedAsync(Token);
 
         Device(_launcher.Started.Last()).Should().Be("none");
-        GpuLayers(_launcher.Started.Last()).Should().Be(0);
+        GpuLayers(_launcher.Started.Last()).Should().Be("0");
         devices.Calls.Should().Be(listed);
     }
 

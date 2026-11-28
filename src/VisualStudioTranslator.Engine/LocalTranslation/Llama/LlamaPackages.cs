@@ -30,8 +30,9 @@ internal static class LlamaCatalog
     public const string ServerFileName = "llama-server.exe";
 
     /// <summary>
-    /// How many of the model's layers go to the graphics card: more than any model here has, so all of them.
-    /// Gemma 4 E4B at 4 bits fits in the memory a built-in card shares with the processor.
+    /// The model on the graphics card, as much of it as the card's free memory holds: more layers than any model
+    /// here has, which the server is told as "auto" (see <see cref="LlamaServer"/>). Gemma 4 E4B at 4 bits fits whole
+    /// even in the memory a built-in card shares with the processor.
     /// </summary>
     public const int AllLayers = 999;
 
