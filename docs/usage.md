@@ -25,8 +25,11 @@ match exactly is left as it is. It follows the *Translate tooltips* setting.
 ## The translator window
 
 *View > Other Windows > Translator*, or Ctrl+Shift+Alt+T. Type or paste text on the left; the translation appears on
-the right. In the editor, select text and choose *Translate Selection* from the context menu, or press the same
-shortcut. In the Error List, right-click entries and choose *Translate Message*.
+the right. In the Error List, right-click entries and choose *Translate Message*.
+
+In the editor, select text and press Ctrl+Shift+Alt+T, or choose *Translate Selection* from the context menu: the
+translation appears in a tooltip beside the selection, with links to copy it or open it in the window. Escape, or
+moving the caret, closes it. A selection longer than 1,500 characters opens in the window instead.
 
 ## The model
 

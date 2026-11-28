@@ -203,4 +203,7 @@
   <data name="ShowTranslation" xml:space="preserve">
     <value>翻訳を表示</value>
   </data>
+  <data name="OpenInTranslator" xml:space="preserve">
+    <value>翻訳ツールで開く</value>
+  </data>
 </root>
