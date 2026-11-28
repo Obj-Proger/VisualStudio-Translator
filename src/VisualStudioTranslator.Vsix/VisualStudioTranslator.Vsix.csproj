@@ -100,6 +100,125 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- The menu resource goes into these: Commands.vsct's into VSPackage.resx in the extension's own assembly, and
+         each Commands.<culture>.vsct's into the VSPackage.<culture>.resx of its culture, in that culture's
+         satellite assembly (see MergeLocalizedMenus below). Visual Studio looks the menu up there in its own
+         language. They hold nothing else. -->
+		<EmbeddedResource Update="VSPackage.resx">
+			<MergeWithCTO>true</MergeWithCTO>
+			<LogicalName>VSPackage.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.ru.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.ru.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.de.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.de.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.fr.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.fr.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.es.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.es.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.it.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.it.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.pt-BR.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.pt-BR.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.pl.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.pl.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.cs.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.cs.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.tr.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.tr.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.zh-Hans.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.zh-Hans.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.ja.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.ja.resources</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Update="VSPackage.ko.resx">
+			<LocalizedMenu>true</LocalizedMenu>
+			<LogicalName>VSPackage.ko.resources</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<!-- The SDK merges every menu into the resources marked MergeWithCTO in one go, and turns down two menus of the
+	     same resource name even for different languages (VSSDK1006), so it is given the English menu alone. Each
+	     language's menu is set aside here and merged into its own VSPackage.<culture>.resx below, one language at a
+	     time, by the same two steps the SDK takes. -->
+	<Target Name="SetLocalizedMenusAside" AfterTargets="GenerateListOfCTO">
+		<ItemGroup>
+			<_LocalizedMenu Include="@(_GeneratedCTOFilesWithCulture)" />
+			<_GeneratedCTOFilesWithCulture Remove="@(_LocalizedMenu)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="MergeLocalizedMenus" AfterTargets="MergeCtoResource" Condition="'@(_LocalizedMenu)' != ''">
+		<ItemGroup>
+			<_LocalizedMenuResourceFile Include="%(EmbeddedResource.OutputResource)" Condition="'%(EmbeddedResource.LocalizedMenu)' == 'true'" />
+		</ItemGroup>
+		<AssignCulture Files="@(_LocalizedMenuResourceFile)">
+			<Output TaskParameter="AssignedFilesWithCulture" ItemName="_LocalizedMenuResource" />
+		</AssignCulture>
+	</Target>
+
+	<!-- Once for each language: its menu, and its resource. The two are handed over as of no language, the only
+	     pair the SDK's step takes alone: one menu, one resource, nothing to match by language. The step must be given
+	     both lists, as the SDK gives it its own empty one when no menu is of a language; @(_NoMenuOfALanguage) is
+	     never filled. -->
+	<Target Name="MergeLocalizedMenu" AfterTargets="MergeLocalizedMenus" Condition="'@(_LocalizedMenu)' != ''" Outputs="%(_LocalizedMenu.Culture)">
+		<PropertyGroup>
+			<_MenuCulture>%(_LocalizedMenu.Culture)</_MenuCulture>
+			<_MenuFiles>$(IntermediateOutputPath)menus.$(_MenuCulture)</_MenuFiles>
+		</PropertyGroup>
+		<ItemGroup>
+			<_MenuResource Remove="@(_MenuResource)" />
+			<_MenuResource Include="@(_LocalizedMenuResource)" Condition="'%(_LocalizedMenuResource.Culture)' == '$(_MenuCulture)'">
+				<Culture></Culture>
+				<WithCulture>false</WithCulture>
+			</_MenuResource>
+			<_Menu Remove="@(_Menu)" />
+			<_Menu Include="@(_LocalizedMenu)">
+				<Culture></Culture>
+				<WithCulture>false</WithCulture>
+			</_Menu>
+		</ItemGroup>
+		<Message Importance="normal" Text="Menu for $(_MenuCulture): @(_LocalizedMenu->'%(Filename)') into @(_MenuResource->'%(Filename)')" />
+		<GenerateResourceAndCtoFileManifests ResourceManifest="$(_MenuFiles).resources.txt"
+		                                     CtoFileManifest="$(_MenuFiles).cto.txt"
+		                                     CtoCacheFile="$(_MenuFiles).cache"
+		                                     ResourcesToMerge="@(_MenuResource)"
+		                                     CtoFilesWithCulture="@(_NoMenuOfALanguage)"
+		                                     CtoFilesWithNoCulture="@(_Menu)">
+			<Output TaskParameter="ResourceManifest" ItemName="FileWrites" />
+			<Output TaskParameter="CtoFileManifest" ItemName="FileWrites" />
+		</GenerateResourceAndCtoFileManifests>
+		<VsixUtil Command="mergeCto"
+		          ResourceManifest="$(_MenuFiles).resources.txt"
+		          CtoFileManifest="$(_MenuFiles).cto.txt"
+		          CacheFile="$(_MenuFiles).cache"
+		          Is64BitBuild="true">
+			<Output TaskParameter="TemporaryFilesCreatedByCommand" ItemName="FileWrites" />
+		</VsixUtil>
+	</Target>
+
+	<ItemGroup>
 		<!-- Assemblies the Visual Studio packages bring along that Visual Studio itself already has (17.14 and
          later): two copies of an assembly Visual Studio loads invite type-identity trouble. Only whole
          assemblies are named here: a file of an assembly the extension needs, such as Core's symbols, takes
