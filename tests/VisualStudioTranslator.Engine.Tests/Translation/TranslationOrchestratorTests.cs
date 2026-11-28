@@ -211,6 +211,58 @@ public sealed class TranslationOrchestratorTests
         Texts(result.Document).Single().Should().Be("Удаляет элемент  из списка.");
     }
 
+    // "Gets the <c>provider</c> of the better provider.": the code and the word share a name.
+    private static DocumentModel CodeAndWordAlike() => new()
+    {
+        Summary = new Section
+        {
+            Blocks =
+            [
+                new Paragraph
+                {
+                    Inlines =
+                    [
+                        new TextRun { Text = "Gets the " },
+                        new CodeSpan { Text = "provider" },
+                        new TextRun { Text = " of the better provider." },
+                    ],
+                },
+            ],
+        },
+    };
+
+    private const string CodeAndWordAlikeText = "Gets the ⟦0⟧ of the better provider.";
+
+    [Fact]
+    public async Task TranslateAsync_TagWrittenTwiceWithTheCodeKnown_IsAskedForAgainWithoutTheCode()
+    {
+        FakeProvider provider = new(new Dictionary<string, string> { [CodeAndWordAlikeText] = "Получает ⟦0⟧ лучшего поставщика." })
+        {
+            WithCodes = new Dictionary<string, string> { [CodeAndWordAlikeText] = "Получает ⟦0⟧ лучшего ⟦0⟧." },
+        };
+
+        TranslationResult result = await Orchestrator(new MemoryTranslationCache())
+            .TranslateAsync(Request(CodeAndWordAlike()), provider, Token);
+
+        Texts(result.Document).Single().Should().Be("Получает  лучшего поставщика.");
+        provider.Sent.Should().HaveCount(2);
+        provider.Sent[0].Single().Codes.Should().ContainKey(0);
+        provider.Sent[1].Single().Codes.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task TranslateAsync_TagWrittenTwiceAgain_IsRejectedAfterOneMoreTry()
+    {
+        FakeProvider provider = new(new Dictionary<string, string> { [CodeAndWordAlikeText] = "Получает ⟦0⟧ лучшего ⟦0⟧." });
+        TranslationOrchestrator orchestrator = Orchestrator(new MemoryTranslationCache());
+
+        TranslationResult first = await orchestrator.TranslateAsync(Request(CodeAndWordAlike()), provider, Token);
+        await orchestrator.TranslateAsync(Request(CodeAndWordAlike()), provider, Token);
+
+        first.TranslatedCount.Should().Be(0);
+        provider.Calls.Should().HaveCount(2);
+    }
+
     [Fact]
     public async Task TranslateAsync_TranslationBegunInLowerCase_IsUsedAndCachedWithTheCapital()
     {
@@ -666,6 +718,9 @@ public sealed class TranslationOrchestratorTests
 
         public bool ReturnWrongCount { get; init; }
 
+        /// <summary>What comes back for a text sent with the code behind its tags, where it differs.</summary>
+        public IReadOnlyDictionary<string, string>? WithCodes { get; init; }
+
         public List<IReadOnlyList<string>> Calls { get; } = [];
 
         public List<IReadOnlyList<SourceText>> Sent { get; } = [];
@@ -709,13 +764,15 @@ public sealed class TranslationOrchestratorTests
                 return Task.FromResult<IReadOnlyList<string>>([]);
             }
 
-            return Task.FromResult<IReadOnlyList<string>>([.. texts.Select(text => Translate(text.Text))]);
+            return Task.FromResult<IReadOnlyList<string>>([.. texts.Select(Translate)]);
         }
 
-        private string Translate(string text) =>
-            translations.TryGetValue(text, out string? translated)
-                ? translated
-                : throw new InvalidOperationException($"No fake translation was set up for: {text}");
+        private string Translate(SourceText text) =>
+            text.Codes.Count > 0 && WithCodes is not null && WithCodes.TryGetValue(text.Text, out string? withCodes)
+                ? withCodes
+                : translations.TryGetValue(text.Text, out string? translated)
+                    ? translated
+                    : throw new InvalidOperationException($"No fake translation was set up for: {text.Text}");
     }
 
     private sealed class ThrowingCache : ITranslationCache
