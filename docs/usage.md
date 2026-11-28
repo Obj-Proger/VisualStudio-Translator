@@ -16,6 +16,12 @@ the original; the signatures themselves stay as they are. The popup has no room 
 there is none, and where the extension cannot match its lines exactly it leaves the popup as it is. It follows the
 *Translate tooltips* setting.
 
+## Completion list
+
+The description shown beside the selected item of a completion list (IntelliSense) is translated in place too, once
+the list shows it; like signature help, it has no link back to the original, and a description the extension cannot
+match exactly is left as it is. It follows the *Translate tooltips* setting.
+
 ## The translator window
 
 *View > Other Windows > Translator*, or Ctrl+Shift+Alt+T. Type or paste text on the left; the translation appears on
