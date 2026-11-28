@@ -8,7 +8,8 @@ namespace VisualStudioTranslator.Core.Documentation;
 /// away, so the model sees only what a person would read. Text that is not a comment comes back as it was.
 /// <list type="bullet">
 /// <item>A selection is a comment when its first line begins one: <c>//</c>, <c>///</c>, <c>/*</c> or, in Visual
-/// Basic, <c>'</c>. Then every line loses its marker, and the closing <c>*/</c>.</item>
+/// Basic, <c>'</c>; or, when it starts inside a comment's first line, when every line after the first does. Then
+/// every line loses its marker, and the closing <c>*/</c>.</item>
 /// <item>Documentation tags give way to what they stand for: a reference to its name, <c>&lt;c&gt;</c> to its
 /// content. Sections such as <c>&lt;summary&gt;</c> and <c>&lt;para&gt;</c> become paragraphs, and a parameter's
 /// description starts with its name.</item>
@@ -38,14 +39,14 @@ public static class CommentText
     public static string Strip(string selection)
     {
         string text = (selection ?? string.Empty).Replace("\r\n", "\n");
-        string firstLine = text.TrimStart('\n', ' ', '\t').Split('\n')[0];
+        string[] lines = text.TrimStart('\n', ' ', '\t').Split('\n');
 
-        if (!CommentStart.IsMatch(firstLine))
+        if (!IsComment(lines))
         {
             return text;
         }
 
-        string[] lines = text.Split('\n');
+        lines = text.Split('\n');
 
         for (int index = 0; index < lines.Length; index++)
         {
@@ -60,5 +61,19 @@ public static class CommentText
         text = AnyTag.Replace(text, string.Empty);
 
         return WebUtility.HtmlDecode(text).Trim();
+    }
+
+    // The first line begins a comment, or the selection starts inside one: the first line is then prose, and every
+    // line after it, blank ones aside, begins with a marker.
+    private static bool IsComment(string[] lines)
+    {
+        if (CommentStart.IsMatch(lines[0]))
+        {
+            return true;
+        }
+
+        List<string> rest = [.. lines.Skip(1).Where(line => line.Trim().Length > 0)];
+
+        return rest.Count > 0 && rest.All(line => CommentStart.IsMatch(line));
     }
 }

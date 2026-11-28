@@ -7,6 +7,22 @@ namespace VisualStudioTranslator.Core.Tests.Documentation;
 public sealed class CommentTextTests
 {
     [Fact]
+    public void Strip_SelectionStartingInsideTheFirstLine_LosesTheMarkersOfTheRest()
+    {
+        const string Selection = "The content of the translator window: the text\n    /// and the language to translate it\n    /// into.";
+
+        CommentText.Strip(Selection).Should().Be("The content of the translator window: the text\nand the language to translate it\ninto.");
+    }
+
+    [Fact]
+    public void Strip_TextWhoseLaterLineIsNoComment_ComesBackAsItWas()
+    {
+        const string Text = "int count = 0;\n// counted below\nreturn count;";
+
+        CommentText.Strip(Text).Should().Be(Text);
+    }
+
+    [Fact]
     public void Strip_LineComments_LoseTheirMarkers()
     {
         CommentText.Strip("// Gets the name\n    // of the user.").Should().Be("Gets the name\nof the user.");
