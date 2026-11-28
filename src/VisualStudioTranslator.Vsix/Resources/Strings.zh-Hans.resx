@@ -203,4 +203,7 @@
   <data name="ShowTranslation" xml:space="preserve">
     <value>显示译文</value>
   </data>
+  <data name="OpenInTranslator" xml:space="preserve">
+    <value>在翻译器中打开</value>
+  </data>
 </root>

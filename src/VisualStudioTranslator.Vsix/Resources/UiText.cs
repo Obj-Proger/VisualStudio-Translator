@@ -134,6 +134,8 @@ internal static class UiText
 
     public static string SettingsUseGraphicsCardDescription => Get();
 
+    public static string OpenInTranslator => Get();
+
     /// <summary>
     /// A text by its name, for the settings page, whose attributes can only name the text they show; the name of the
     /// property above that would return it.

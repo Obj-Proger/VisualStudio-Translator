@@ -1,12 +1,18 @@
 ﻿using System.ComponentModel.Design;
 using System.Globalization;
 using Microsoft.VisualStudio;
+using Microsoft.VisualStudio.ComponentModelHost;
+using Microsoft.VisualStudio.Editor;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
 using Microsoft.VisualStudio.Shell.TableControl;
 using Microsoft.VisualStudio.Shell.TableManager;
+using Microsoft.VisualStudio.Text;
+using Microsoft.VisualStudio.Text.Adornments;
+using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.TextManager.Interop;
 using VisualStudioTranslator.Core.Documentation;
+using VisualStudioTranslator.Core.Languages;
 using VisualStudioTranslator.Vsix.Options;
 using VisualStudioTranslator.Vsix.Resources;
 using VisualStudioTranslator.Vsix.Service;
@@ -16,7 +22,8 @@ namespace VisualStudioTranslator.Vsix.TranslatorWindow;
 /// <summary>
 /// The commands that open the translator window, declared in <c>TranslatorWindow\Commands.vsct</c>: Translator in
 /// View &gt; Other Windows, Translate Selection in the editor's context menu, and Translate Message in the Error
-/// List's. The first two answer to Ctrl+Shift+Alt+T; in the editor it translates what is selected.
+/// List's. The first two answer to Ctrl+Shift+Alt+T. In the editor, what is selected is translated in a tooltip beside
+/// it (see <see cref="SelectionTranslation"/>), or in the window when it is too long for one.
 /// </summary>
 internal static class TranslatorCommands
 {
@@ -80,20 +87,57 @@ internal static class TranslatorCommands
     private static async Task TranslateSelectionAsync(AsyncPackage package)
     {
         object? service = await package.GetServiceAsync(typeof(SVsTextManager)).ConfigureAwait(false);
+        object? components = await package.GetServiceAsync(typeof(SComponentModel)).ConfigureAwait(false);
+        TranslatorSettings settings = await TranslatorOptions.Shared.ReadAsync(package.DisposalToken).ConfigureAwait(true);
 
         await package.JoinableTaskFactory.SwitchToMainThreadAsync(package.DisposalToken);
 
         string? selected = null;
+        IVsTextView? view = null;
 
         if (service is IVsTextManager manager
-            && manager.GetActiveView(1, null, out IVsTextView view) == VSConstants.S_OK
+            && manager.GetActiveView(1, null, out view) == VSConstants.S_OK
             && view.GetSelectedText(out string text) == VSConstants.S_OK)
         {
             selected = CommentText.Strip(text);
         }
 
         // Nothing selected: the window opens ready for the user to type, which is what the shortcut does elsewhere.
-        await ShowAsync(package, string.IsNullOrWhiteSpace(selected) ? null : selected).ConfigureAwait(true);
+        if (string.IsNullOrWhiteSpace(selected))
+        {
+            await ShowAsync(package, text: null).ConfigureAwait(true);
+            return;
+        }
+
+        IWpfTextView? editor = view is not null && components is IComponentModel model
+            ? model.GetService<IVsEditorAdaptersFactoryService>().GetWpfTextView(view)
+            : null;
+
+        // Too long to read in a tooltip, or no editor to show one in: the window, where it can be scrolled.
+        if (selected!.Length > SelectionTranslation.MaxLength || editor is null || editor.Selection.IsEmpty
+            || components is not IComponentModel services)
+        {
+            await ShowAsync(package, selected).ConfigureAwait(true);
+            return;
+        }
+
+        // The language last chosen in the window, as the window would translate into, or the one the settings say.
+        string target = new TranslatorWindowState(package).Language
+            ?? TargetLanguages.Resolve(settings.TargetLanguage, settings.DisplayLanguage)
+            ?? "en";
+
+        SnapshotSpan span = new(
+            editor.Selection.Start.Position,
+            editor.Selection.End.Position);
+
+        await SelectionTranslation.ShowAsync(
+            editor,
+            services.GetService<IToolTipService>(),
+            services.GetService<IViewElementFactoryService>(),
+            span,
+            selected,
+            target,
+            text => Run(package, () => ShowAsync(package, text))).ConfigureAwait(true);
     }
 
     private static async Task TranslateErrorMessagesAsync(AsyncPackage package, IErrorList? errorList)
