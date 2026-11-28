@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>在翻译器中打开</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>使用说明</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator 使用说明</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>编辑器中的工具提示</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>扩展会自动翻译你编写代码时 Visual Studio 显示的文档，无需任何操作。</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>将鼠标悬停在代码上时</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>类型、方法或参数的说明会替换为译文。译文准备期间，工具提示下方会有一条细长的进度条滑动。“显示原文”链接可恢复原始文本。在带下划线的代码上显示的错误消息也会翻译。</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>输入调用的参数时</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>在显示方法签名的工具提示中，方法和当前参数的说明会被翻译。签名本身保持不变。</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>在完成列表中</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>列表旁边显示的所选项说明会被翻译。</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>代码和名称不会翻译。只要 Visual Studio 为某种编程语言显示此类工具提示，就能使用：C#、Visual Basic、F#、C++、JavaScript、TypeScript、Python 等。</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>翻译所选内容</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>在编辑器中选择文本（例如注释），然后按 [[Ctrl+Shift+Alt+T]]，或在上下文菜单中选择“翻译所选内容”。</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>译文会显示在所选内容旁边。下方的链接可复制译文或在翻译器窗口中打开。按 [[Esc]] 或移动光标即可关闭。</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>注释标记和文档标记会被省略，只翻译文本。超过 {0} 个字符的所选内容会直接在翻译器窗口中打开。</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>翻译器窗口</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>通过“视图 → 其他窗口 → 翻译器”打开，或在编辑器中未选择任何内容时按 [[Ctrl+Shift+Alt+T]]。</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>键入或粘贴文本，然后单击“翻译”或按 [[Ctrl+Enter]]，译文会显示在旁边。目标语言在窗口顶部选择。</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>在错误列表中选择消息，然后在上下文菜单中选择“翻译消息”。</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>语言模型</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>翻译由 Gemma 4 语言模型直接在你的计算机上完成。它只需下载一次（3.5 到 5.4 GB），扩展会在首次需要翻译时提供下载。之后一切都可离线运行，你的代码和文本不会发送到任何地方。</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>如果有显卡，模型会在显卡上运行，否则在处理器上运行。启动后或停用一段时间后的首次翻译需要几秒钟，以便将模型加载到内存。</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>译文会保存在磁盘上，下次会立即显示。</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>工具 → 选项 → Visual Studio Translator：</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>打开或关闭编辑器中的翻译。</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>13 种语言之一；默认为 Visual Studio 的语言。</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>同时翻译工具提示中的错误和警告。</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>关闭时，译文显示在原文下方。</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>高质量或轻量；默认根据计算机内存选择。</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>关闭后显卡可空出来用于其他工作。</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>疑难解答</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>工具提示未被翻译</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>请检查模型是否已下载（未下载时，Visual Studio 顶部会出现提供下载的栏），以及“翻译工具提示”是否已开启。</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>提供模型下载时，你选择了“不再询问”。{0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>重新提供</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>下次翻译时将再次提供下载。</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>部分文本未翻译</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>单个单词和代码不会翻译，已经是目标语言的文本保持不变。如果译文未通过检查，则显示原文。</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>译文显示缓慢</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>在处理器上，模型要慢好几倍。请开启“使用显卡”，或选择轻量模型。</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>日志位于 {0}，其中不包含翻译的文本。</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>在 GitHub 上报告问题</value>
+  </data>
 </root>

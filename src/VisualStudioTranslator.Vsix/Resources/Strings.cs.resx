@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Otevřít v Překladači</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>Jak používat</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator – jak používat</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>Otevřít nastavení</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>Popisky v editoru</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>Rozšíření překládá dokumentaci, kterou Visual Studio zobrazuje při psaní kódu. Nemusíte nic mačkat.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>Po najetí myší na kód</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>Popis typu, metody nebo parametru se nahradí překladem. Než je hotový, pod popiskem běží tenký proužek. Odkaz „Zobrazit originál“ vrátí původní text. Překládají se i chybové zprávy zobrazené nad podtrženým kódem.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>Při psaní argumentů volání</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>V popisku se signaturami metody se překládají popisy metody a aktuálního parametru. Samotné signatury zůstávají beze změny.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>V seznamu pro doplňování</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>Překládá se popis vybrané položky zobrazený vedle seznamu.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>Kód a názvy se nepřekládají. Funguje to v každém programovacím jazyce, pro který Visual Studio takové popisky zobrazuje: C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python a dalších.</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>Překlad výběru</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>Vyberte text v editoru, například komentář, a stiskněte [[Ctrl+Shift+Alt+T]] nebo v místní nabídce zvolte „Přeložit výběr“.</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>Překlad se zobrazí vedle výběru. Odkazy pod ním překlad zkopírují nebo ho otevřou v okně Překladač. [[Esc]] nebo pohyb kurzoru ho zavře.</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>Značky komentářů a dokumentační tagy se vynechají, překládá se jen text. Výběr delší než {0} znaků se otevře rovnou v okně Překladač.</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>Okno Překladač</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>Otevřete ho z nabídky „Zobrazit → Další okna → Překladač“ nebo stiskněte [[Ctrl+Shift+Alt+T]], když v editoru není nic vybrané.</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>Napište nebo vložte text a klikněte na „Přeložit“ nebo stiskněte [[Ctrl+Enter]]: překlad se zobrazí vedle. Cílový jazyk se volí v horní části okna.</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>V seznamu chyb vyberte zprávy a v místní nabídce zvolte „Přeložit zprávu“.</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>Jazykový model</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>Překládá jazykový model Gemma 4 přímo ve vašem počítači. Je potřeba ho jednou stáhnout (3,5 až 5,4 GB); rozšíření to nabídne, když bude poprvé co překládat. Potom vše funguje bez internetu a váš kód ani texty se nikam neodesílají.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>Model počítá na grafické kartě, pokud je k dispozici, jinak na procesoru. První překlad po spuštění nebo po přestávce trvá několik sekund, než se model načte do paměti.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>Přeložený text se ukládá na disk a příště se zobrazí okamžitě.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>Nástroje → Možnosti → Visual Studio Translator:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>Zapíná a vypíná překlad v editoru.</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>Jeden ze 13 jazyků; ve výchozím nastavení jazyk sady Visual Studio.</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>Překládá také chyby a upozornění v popiscích.</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>Když je vypnutá, překlad se zobrazuje pod originálem.</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>Kvalitní nebo odlehčený; ve výchozím nastavení podle velikosti paměti počítače.</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>Vypněte, aby karta zůstala volná pro jinou práci.</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>Řešení potíží</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>Popisky se nepřekládají</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>Zkontrolujte, že je model stažený (jinak jeho stažení nabízí panel v horní části sady Visual Studio) a že je zapnutá možnost „Překládat popisky“.</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>Když byl model nabídnut, zvolili jste „Už se neptat“. {0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>Nabídnout znovu</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>Stažení se nabídne při příštím překladu.</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>Část textu zůstala nepřeložená</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>Jednotlivá slova a kód se nepřekládají a text, který už je v cílovém jazyce, zůstane, jak je. Pokud překlad neprojde kontrolou, zobrazí se originál.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>Překlady se zobrazují pomalu</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>Na procesoru je model několikrát pomalejší. Zapněte „Používat grafickou kartu“ nebo zvolte odlehčený model.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>Protokoly jsou v {0}. Neobsahují žádný překládaný text.</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Nahlásit problém na GitHubu</value>
+  </data>
 </root>

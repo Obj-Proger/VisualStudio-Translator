@@ -6,9 +6,9 @@ namespace VisualStudioTranslator.Vsix.Resources;
 
 /// <summary>
 /// The extension's own words, in the language Visual Studio is shown in: captions in tooltips, the translator window,
-/// the bar offering the model. They come from Strings.resx and its translations, one file per language the extension
-/// translates into; a language without its own file falls back to English. Where Visual Studio has its own word for
-/// the same thing, the translation uses that word.
+/// the bar offering the model, How to Use. They come from Strings.resx and its translations, one file per language the
+/// extension translates into; a language without its own file falls back to English. Where Visual Studio has its own
+/// word for the same thing, the translation uses that word.
 /// </summary>
 internal static class UiText
 {
@@ -135,6 +135,96 @@ internal static class UiText
     public static string SettingsUseGraphicsCardDescription => Get();
 
     public static string OpenInTranslator => Get();
+
+    public static string HowToUseLink => Get();
+
+    public static string HelpTitle => Get();
+
+    public static string CloseButton => Get();
+
+    public static string OpenSettingsButton => Get();
+
+    public static string HelpTooltipsTitle => Get();
+
+    public static string HelpTooltipsIntro => Get();
+
+    public static string HelpHoverTitle => Get();
+
+    public static string HelpHover => Get();
+
+    public static string HelpSignatureTitle => Get();
+
+    public static string HelpSignature => Get();
+
+    public static string HelpCompletionTitle => Get();
+
+    public static string HelpCompletion => Get();
+
+    public static string HelpTooltipsNote => Get();
+
+    public static string HelpSelectionTitle => Get();
+
+    public static string HelpSelectionHow => Get();
+
+    public static string HelpSelectionResult => Get();
+
+    public static string HelpSelectionLimit => Get();
+
+    public static string HelpWindowTitle => Get();
+
+    public static string HelpWindowOpen => Get();
+
+    public static string HelpWindowUse => Get();
+
+    public static string HelpWindowErrors => Get();
+
+    public static string HelpModelTitle => Get();
+
+    public static string HelpModelLocal => Get();
+
+    public static string HelpModelSpeed => Get();
+
+    public static string HelpModelCache => Get();
+
+    public static string HelpSettingsTitle => Get();
+
+    public static string HelpSettingsWhere => Get();
+
+    public static string HelpSettingTranslateTooltips => Get();
+
+    public static string HelpSettingTargetLanguage => Get();
+
+    public static string HelpSettingTranslateErrors => Get();
+
+    public static string HelpSettingReplaceOriginal => Get();
+
+    public static string HelpSettingModel => Get();
+
+    public static string HelpSettingUseGraphicsCard => Get();
+
+    public static string HelpTroubleshootingTitle => Get();
+
+    public static string HelpNotTranslatedTitle => Get();
+
+    public static string HelpNotTranslated => Get();
+
+    public static string HelpDeclined => Get();
+
+    public static string HelpAskAgain => Get();
+
+    public static string HelpAskAgainDone => Get();
+
+    public static string HelpPartlyTitle => Get();
+
+    public static string HelpPartly => Get();
+
+    public static string HelpSlowTitle => Get();
+
+    public static string HelpSlow => Get();
+
+    public static string HelpLogs => Get();
+
+    public static string HelpReportProblem => Get();
 
     /// <summary>
     /// A text by its name, for the settings page, whose attributes can only name the text they show; the name of the

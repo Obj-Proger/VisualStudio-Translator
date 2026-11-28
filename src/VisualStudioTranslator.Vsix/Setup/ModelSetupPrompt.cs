@@ -2,6 +2,7 @@
 using Microsoft.VisualStudio.Shell.Interop;
 using VisualStudioTranslator.Core.Languages;
 using VisualStudioTranslator.Core.Rpc;
+using VisualStudioTranslator.Vsix.Help;
 using VisualStudioTranslator.Vsix.Resources;
 using VisualStudioTranslator.Vsix.Service;
 
@@ -10,7 +11,8 @@ namespace VisualStudioTranslator.Vsix.Setup;
 /// <summary>
 /// Offers to download the language model that translating needs, and does it if the user agrees.
 /// Nothing is downloaded, and nothing is even looked up on the network, until they press the button:
-/// what is shown first is only the Engine's own knowledge that no model is installed.
+/// what is shown first is only the Engine's own knowledge that no model is installed. Once it is installed, a bar says
+/// so, with a link to How to Use, since that is the moment the user starts to wonder what the extension does.
 /// <para>
 /// A direction is dealt with at most once per session for each model chosen: once the question has been asked,
 /// or turned out not to apply, or been declined for good. Choosing another model in the settings makes it a new
@@ -64,6 +66,18 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
 
         DiagnosticLog.Info(Source, $"No provider could translate into {targetLanguage}; checking whether a language model is missing.");
         _ = Task.Run(() => OfferAsync(targetLanguage, localModel, key));
+    }
+
+    /// <summary>
+    /// Forgets what this session asked and was told, so the next translation that needs the model offers it again.
+    /// For a user who takes back their "Don't ask again" in How to Use.
+    /// </summary>
+    public void ForgetAnswers()
+    {
+        lock (_sync)
+        {
+            _state.Clear();
+        }
     }
 
     private void MarkHandled(string key)
@@ -177,7 +191,8 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
 
             if (status.State == ModelInstallState.Installed)
             {
-                await ShowStatusAsync(UiText.ModelInstalled).ConfigureAwait(false);
+                await ShowStatusAsync(string.Empty).ConfigureAwait(false);
+                await ShowInstalledAsync().ConfigureAwait(false);
                 return;
             }
 
@@ -189,6 +204,32 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
         {
             DiagnosticLog.Error(Source, $"Installing a language model failed: {ex}");
             await OfferRetryAsync(targetLanguage, localModel, UiText.ModelInstallFailed).ConfigureAwait(false);
+        }
+    }
+
+    // The model is ready: said on a bar rather than in the status bar, where the end of a long download is easily
+    // missed, with the way to what the extension now does.
+    private static async Task ShowInstalledAsync()
+    {
+        InfoBarHandle? bar = null;
+        bar = await InfoBars.ShowAsync(
+            UiText.ModelInstalled,
+            buttons: [],
+            links: [UiText.HowToUseLink],
+            async _ =>
+            {
+                if (bar != null)
+                {
+                    await bar.CloseAsync().ConfigureAwait(false);
+                }
+
+                await HowToUse.ShowAsync(HelpSection.Tooltips).ConfigureAwait(false);
+            }).ConfigureAwait(false);
+
+        // Nowhere to put a bar: the status bar says it, as it did before.
+        if (bar is null)
+        {
+            await ShowStatusAsync(UiText.ModelInstalled).ConfigureAwait(false);
         }
     }
 

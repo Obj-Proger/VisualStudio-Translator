@@ -19,9 +19,9 @@ internal sealed class InfoBarHandle(IVsInfoBarHost host, IVsInfoBarUIElement ele
 }
 
 /// <summary>
-/// Shows the information bar Visual Studio puts above the editor: a message and some buttons. It is the
+/// Shows the information bar Visual Studio puts above the editor: a message, some buttons and links. It is the
 /// place for a question that deserves to be seen but must not block the user, which is exactly what asking
-/// for permission to download something is.
+/// for permission to download something is, and for news that must not be missed, such as that the download is done.
 /// </summary>
 internal static class InfoBars
 {
@@ -31,7 +31,18 @@ internal static class InfoBars
     /// <param name="buttons">The labels of the buttons, left to right.</param>
     /// <param name="onButton">Called, off the UI thread, with the label of the button that was pressed.</param>
     /// <returns>The bar, or <see langword="null"/> when Visual Studio has nowhere to show one; the log says why.</returns>
-    public static async Task<InfoBarHandle?> ShowAsync(string message, IReadOnlyList<string> buttons, Func<string, Task> onButton)
+    public static Task<InfoBarHandle?> ShowAsync(string message, IReadOnlyList<string> buttons, Func<string, Task> onButton) =>
+        ShowAsync(message, buttons, [], onButton);
+
+    /// <param name="message">What to say.</param>
+    /// <param name="buttons">The labels of the buttons, left to right.</param>
+    /// <param name="links">
+    /// The labels of the links after them: for what leads somewhere, such as a guide, rather than answers the bar.
+    /// </param>
+    /// <param name="onAction">Called, off the UI thread, with the label of the button or link that was pressed.</param>
+    /// <returns>The bar, or <see langword="null"/> when Visual Studio has nowhere to show one; the log says why.</returns>
+    public static async Task<InfoBarHandle?> ShowAsync(
+        string message, IReadOnlyList<string> buttons, IReadOnlyList<string> links, Func<string, Task> onAction)
     {
         // The services are fetched first, on whatever thread that happens to be, and only then is the
         // main thread entered: awaiting the fetch can resume anywhere, and the objects below must only
@@ -71,6 +82,11 @@ internal static class InfoBars
             actions.Add(new InfoBarButton(label));
         }
 
+        foreach (string label in links)
+        {
+            actions.Add(new InfoBarHyperlink(label));
+        }
+
         InfoBarModel model = new(spans, actions, KnownMonikers.StatusInformation, isCloseButtonVisible: true);
 
         IVsInfoBarUIElement? element = factory.CreateInfoBar(model);
@@ -81,14 +97,14 @@ internal static class InfoBars
             return null;
         }
 
-        element.Advise(new Events(onButton), out uint cookie);
+        element.Advise(new Events(onAction), out uint cookie);
         host.AddInfoBar(element);
 
         DiagnosticLog.Info(Source, "A bar was shown.");
         return new InfoBarHandle(host, element, cookie);
     }
 
-    private sealed class Events(Func<string, Task> onButton) : IVsInfoBarUIEvents
+    private sealed class Events(Func<string, Task> onAction) : IVsInfoBarUIEvents
     {
         public void OnClosed(IVsInfoBarUIElement infoBarUIElement)
         {
@@ -99,10 +115,10 @@ internal static class InfoBars
             ThreadHelper.ThrowIfNotOnUIThread();
 
             string label = actionItem.Text;
-            DiagnosticLog.Info(Source, $"The button '{label}' was pressed.");
+            DiagnosticLog.Info(Source, $"'{label}' was pressed on the bar.");
 
             // Off the UI thread: what a button does may take a while and must not freeze Visual Studio.
-            _ = Task.Run(() => onButton(label));
+            _ = Task.Run(() => onAction(label));
         }
     }
 }

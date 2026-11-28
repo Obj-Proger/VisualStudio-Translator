@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Çevirmen'de aç</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>Nasıl kullanılır</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator: nasıl kullanılır</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>Düzenleyicideki araç ipuçları</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>Uzantı, siz kod yazarken Visual Studio'nun gösterdiği belgeleri çevirir. Hiçbir şeye basmanız gerekmez.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>Kodun üzerine gelindiğinde</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>Bir türün, yöntemin veya parametrenin açıklaması çevirisiyle değiştirilir. Çeviri hazırlanırken araç ipucunun altında ince bir şerit kayar. “Orijinali göster” bağlantısı özgün metni geri getirir. Altı çizili kodun üzerinde gösterilen hata iletileri de çevrilir.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>Bir çağrının bağımsız değişkenlerini yazarken</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>Yöntemin imzalarını gösteren araç ipucunda yöntemin ve geçerli parametrenin açıklamaları çevrilir. İmzaların kendisi olduğu gibi kalır.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>Tamamlama listesinde</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>Seçili öğenin listenin yanında gösterilen açıklaması çevrilir.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>Kod ve adlar çevrilmez. Visual Studio'nun bu tür araç ipuçları gösterdiği her programlama dilinde çalışır: C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python ve diğerleri.</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>Seçimi çevirme</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>Düzenleyicide bir metin seçin, örneğin bir açıklama, ve [[Ctrl+Shift+Alt+T]] tuşlarına basın ya da bağlam menüsünden “Seçimi çevir” öğesini seçin.</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>Çeviri seçimin yanında görünür. Altındaki bağlantılar çeviriyi kopyalar veya Çevirmen penceresinde açar. [[Esc]] tuşu ya da imlecin hareket etmesi onu kapatır.</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>Açıklama işaretleri ve belge etiketleri atlanır; yalnızca metin çevrilir. {0} karakterden uzun bir seçim doğrudan Çevirmen penceresinde açılır.</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>Çevirmen penceresi</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>Pencereyi “Görünüm → Diğer Pencereler → Çevirmen” ile açın veya düzenleyicide hiçbir şey seçili değilken [[Ctrl+Shift+Alt+T]] tuşlarına basın.</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>Metni yazın veya yapıştırın, ardından “Çevir” düğmesine tıklayın ya da [[Ctrl+Enter]] tuşlarına basın: çeviri yanında görünür. Hedef dil pencerenin üst kısmında seçilir.</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>Hata Listesi'nde iletileri seçin ve bağlam menüsünden “İletiyi çevir” öğesini seçin.</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>Dil modeli</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>Çeviriyi doğrudan bilgisayarınızda Gemma 4 dil modeli yapar. Modelin bir kez indirilmesi gerekir (3,5 ile 5,4 GB arası); uzantı bunu ilk kez çevrilecek bir şey olduğunda önerir. Sonrasında her şey internet olmadan çalışır ve kodunuz ile metinleriniz hiçbir yere gönderilmez.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>Model, varsa ekran kartında, yoksa işlemcide çalışır. Başlatmanın veya bir aranın ardından ilk çeviri, model belleğe yüklenirken birkaç saniye sürer.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>Çevrilen metin diske kaydedilir ve bir sonraki sefer hemen görünür.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>Araçlar → Seçenekler → Visual Studio Translator:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>Düzenleyicideki çeviriyi açar veya kapatır.</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>13 dilden biri; varsayılan olarak Visual Studio'nun dili.</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>Araç ipuçlarındaki hataları ve uyarıları da çevirir.</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>Kapalıyken çeviri orijinalin altında gösterilir.</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>Kalite veya hafif; varsayılan olarak bilgisayarın belleğine göre seçilir.</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>Kartı başka işler için boş tutmak için kapatın.</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>Sorun giderme</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>Araç ipuçları çevrilmiyor</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>Modelin indirildiğini (indirilmediyse Visual Studio'nun üst kısmındaki bir çubuk indirmeyi önerir) ve “Araç ipuçlarını çevir” seçeneğinin açık olduğunu denetleyin.</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>Model önerildiğinde “Bir daha sorma” seçeneğini seçtiniz. {0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>Yeniden öner</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>İndirme bir sonraki çeviride önerilecek.</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>Metnin bir kısmı çevrilmeden kalıyor</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>Tek tek sözcükler ve kod çevrilmez; zaten hedef dilde olan metin olduğu gibi kalır. Bir çeviri denetimden geçemezse orijinal gösterilir.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>Çeviriler yavaş görünüyor</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>Model işlemcide birkaç kat daha yavaş çalışır. “Ekran kartını kullan” seçeneğini açın veya hafif modeli seçin.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>Günlükler {0} klasöründedir. Çevrilen metin içermezler.</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>GitHub'da sorun bildir</value>
+  </data>
 </root>

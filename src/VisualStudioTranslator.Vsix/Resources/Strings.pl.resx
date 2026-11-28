@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Otwórz w Tłumaczu</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>Jak używać</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator – jak używać</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>Otwórz ustawienia</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>Etykietki w edytorze</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>Rozszerzenie tłumaczy dokumentację, którą Visual Studio wyświetla podczas pisania kodu. Nie trzeba niczego naciskać.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>Po wskazaniu kodu</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>Opis typu, metody lub parametru zostaje zastąpiony tłumaczeniem. Zanim będzie gotowe, pod etykietką przesuwa się cienki pasek. Link „Pokaż oryginał” przywraca oryginalny tekst. Komunikaty o błędach wyświetlane nad podkreślonym kodem też są tłumaczone.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>Podczas wpisywania argumentów wywołania</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>W etykietce z sygnaturami metody tłumaczone są opisy metody i bieżącego parametru. Same sygnatury pozostają bez zmian.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>Na liście uzupełniania</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>Tłumaczony jest opis zaznaczonego elementu, wyświetlany obok listy.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>Kod i nazwy nie są tłumaczone. Działa to w każdym języku programowania, dla którego Visual Studio wyświetla takie etykietki: C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python i innych.</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>Tłumaczenie zaznaczenia</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>Zaznacz tekst w edytorze, na przykład komentarz, i naciśnij [[Ctrl+Shift+Alt+T]] albo wybierz „Przetłumacz zaznaczenie” z menu kontekstowego.</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>Tłumaczenie pojawi się obok zaznaczenia. Linki pod nim kopiują tłumaczenie lub otwierają je w oknie Tłumacz. [[Esc]] lub przesunięcie kursora je zamyka.</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>Znaki komentarza i tagi dokumentacji są pomijane: tłumaczony jest tylko tekst. Zaznaczenie dłuższe niż {0} znaków otwiera się od razu w oknie Tłumacz.</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>Okno Tłumacz</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>Otwórz je z menu „Widok → Inne okna → Tłumacz” albo naciśnij [[Ctrl+Shift+Alt+T]], gdy w edytorze nic nie jest zaznaczone.</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>Wpisz lub wklej tekst i kliknij „Tłumacz” albo naciśnij [[Ctrl+Enter]]: tłumaczenie pojawi się obok. Język docelowy wybiera się u góry okna.</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>Na liście błędów zaznacz komunikaty i wybierz „Przetłumacz komunikat” z menu kontekstowego.</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>Model językowy</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>Model językowy Gemma 4 tłumaczy bezpośrednio na Twoim komputerze. Trzeba go raz pobrać (od 3,5 do 5,4 GB); rozszerzenie zaproponuje to, gdy po raz pierwszy będzie coś do przetłumaczenia. Potem wszystko działa bez internetu, a Twój kod i teksty nie są nigdzie wysyłane.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>Model działa na karcie graficznej, jeśli jest dostępna, a w przeciwnym razie na procesorze. Pierwsze tłumaczenie po uruchomieniu lub po przerwie trwa kilka sekund, gdy model ładuje się do pamięci.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>Przetłumaczony tekst jest zapisywany na dysku i następnym razem pojawia się od razu.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>Narzędzia → Opcje → Visual Studio Translator:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>Włącza lub wyłącza tłumaczenie w edytorze.</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>Jeden z 13 języków; domyślnie język programu Visual Studio.</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>Tłumaczy też błędy i ostrzeżenia w etykietkach.</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>Gdy opcja jest wyłączona, tłumaczenie jest wyświetlane pod oryginałem.</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>Jakość lub lekki; domyślnie wybierany według ilości pamięci komputera.</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>Wyłącz, aby karta pozostała wolna do innej pracy.</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>Rozwiązywanie problemów</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>Etykietki nie są tłumaczone</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>Sprawdź, czy model jest pobrany (jeśli nie, pasek u góry programu Visual Studio proponuje jego pobranie) i czy opcja „Tłumacz etykietki” jest włączona.</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>Gdy proponowano model, wybrano „Nie pytaj ponownie”. {0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>Zaproponuj ponownie</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>Pobranie zostanie zaproponowane przy następnym tłumaczeniu.</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>Część tekstu pozostaje nieprzetłumaczona</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>Pojedyncze słowa i kod nie są tłumaczone, a tekst już w języku docelowym pozostaje bez zmian. Jeśli tłumaczenie nie przejdzie kontroli, wyświetlany jest oryginał.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>Tłumaczenia pojawiają się powoli</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>Na procesorze model działa kilka razy wolniej. Włącz „Używaj karty graficznej” albo wybierz lekki model.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>Dzienniki znajdują się w {0}. Nie zawierają tłumaczonego tekstu.</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Zgłoś problem w serwisie GitHub</value>
+  </data>
 </root>

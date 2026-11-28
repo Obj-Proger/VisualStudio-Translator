@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Apri nel Traduttore</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>Come si usa</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator: come si usa</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>Apri impostazioni</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>Descrizioni comandi nell'editor</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>L'estensione traduce la documentazione che Visual Studio mostra mentre si scrive il codice. Non c'è niente da premere.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>Quando si passa il mouse sul codice</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>La descrizione di un tipo, di un metodo o di un parametro viene sostituita dalla sua traduzione. Mentre è in preparazione, sotto la descrizione comando scorre una sottile striscia. Il collegamento “Mostra originale” ripristina il testo originale. Vengono tradotti anche i messaggi di errore mostrati sul codice sottolineato.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>Quando si digitano gli argomenti di una chiamata</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>Nella descrizione comando con le firme del metodo vengono tradotte le descrizioni del metodo e del parametro corrente. Le firme restano invariate.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>Nell'elenco di completamento</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>Viene tradotta la descrizione dell'elemento selezionato, mostrata accanto all'elenco.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>Il codice e i nomi non vengono tradotti. Funziona in qualsiasi linguaggio di programmazione per cui Visual Studio mostra queste descrizioni: C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python e altri.</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>Tradurre una selezione</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>Selezionare il testo nell'editor, ad esempio un commento, e premere [[CTRL+MAIUSC+ALT+T]] oppure scegliere “Traduci selezione” dal menu di scelta rapida.</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>La traduzione compare accanto alla selezione. I collegamenti sottostanti la copiano o la aprono nella finestra Traduttore. [[ESC]] o lo spostamento del cursore la chiudono.</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>I segni di commento e i tag della documentazione vengono omessi: si traduce solo il testo. Una selezione di oltre {0} caratteri si apre invece nella finestra Traduttore.</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>Finestra Traduttore</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>Aprirla da “Visualizza → Altre finestre → Traduttore” oppure premere [[CTRL+MAIUSC+ALT+T]] quando nell'editor non è selezionato nulla.</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>Digitare o incollare il testo e fare clic su “Traduci” o premere [[CTRL+INVIO]]: la traduzione compare accanto. La lingua di destinazione si sceglie nella parte superiore della finestra.</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>Nell'Elenco errori selezionare i messaggi e scegliere “Traduci messaggio” dal menu di scelta rapida.</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>Modello linguistico</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>Il modello linguistico Gemma 4 traduce direttamente sul computer. Va scaricato una sola volta (da 3,5 a 5,4 GB); l'estensione lo propone la prima volta che c'è qualcosa da tradurre. Poi tutto funziona senza Internet e il codice e i testi non vengono inviati da nessuna parte.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>Il modello viene eseguito sulla scheda grafica, se presente, altrimenti sul processore. La prima traduzione dopo l'avvio o dopo una pausa richiede alcuni secondi, mentre il modello viene caricato in memoria.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>Il testo tradotto viene salvato su disco e la volta successiva compare subito.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>Strumenti → Opzioni → Visual Studio Translator:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>Attiva o disattiva la traduzione nell'editor.</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>Una delle 13 lingue; per impostazione predefinita, la lingua di Visual Studio.</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>Traduce anche gli errori e gli avvisi nelle descrizioni comandi.</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>Se è disattivata, la traduzione viene mostrata sotto l'originale.</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>Qualità o leggero; per impostazione predefinita, scelto in base alla memoria del computer.</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>Disattivarla per lasciare la scheda libera per altri lavori.</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>Risoluzione dei problemi</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>Le descrizioni comandi non vengono tradotte</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>Verificare che il modello sia scaricato (altrimenti una barra nella parte superiore di Visual Studio propone di scaricarlo) e che “Traduci le descrizioni comandi” sia attivata.</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>Quando è stato proposto il modello, è stato scelto “Non chiedere più”. {0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>Riproporlo</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>Il download verrà proposto alla prossima traduzione.</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>Parte del testo resta non tradotta</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>Le parole isolate e il codice non vengono tradotti e il testo già nella lingua di destinazione resta com'è. Se una traduzione non supera il controllo, viene mostrato l'originale.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>Le traduzioni arrivano lentamente</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>Sul processore il modello è molte volte più lento. Attivare “Usa la scheda grafica” o scegliere il modello leggero.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>I log si trovano in {0}. Non contengono testo tradotto.</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Segnala un problema su GitHub</value>
+  </data>
 </root>

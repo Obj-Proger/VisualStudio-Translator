@@ -213,4 +213,157 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Open in Translator</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>How to use</value>
+    <comment>The link to How to Use on the bar shown once the model is installed, and in the translator window.</comment>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator — How to Use</value>
+    <comment>The title of How to Use. Its menu item, in the Help menu, is in Commands.vsct.</comment>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>Tooltips in the editor</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>The extension translates the documentation that Visual Studio shows as you write code. There is nothing to press.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>When you hover over code</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>The description of a type, method or parameter is replaced by its translation. While it is on its way, a thin strip slides under the tooltip. The “Show original” link brings back the original text. Error messages shown over underlined code are translated too.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>When you type a call's arguments</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>In the tooltip with the method's signatures, the descriptions of the method and of the current parameter are translated. The signatures themselves stay as they are.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>In the completion list</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>The description of the selected item, shown beside the list, is translated.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>Code and names are not translated. This works in any programming language for which Visual Studio shows such tooltips: C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python and others.</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>Translating a selection</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>Select text in the editor, such as a comment, and press [[Ctrl+Shift+Alt+T]] or choose “Translate Selection” from the context menu.</value>
+    <comment>[[...]] marks keys to press, drawn as a key: keep the brackets, and name the keys as Visual Studio does.</comment>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>The translation appears beside the selection. The links under it copy the translation or open it in the translator window. [[Esc]] or moving the cursor closes it.</value>
+    <comment>[[...]] marks keys to press, drawn as a key: keep the brackets, and name the keys as Visual Studio does.</comment>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>Comment markers and documentation tags are left out: only the text is translated. A selection longer than {0} characters opens in the translator window instead.</value>
+    <comment>{0}: the largest number of characters, already formatted.</comment>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>Translator window</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>Open it from “View → Other Windows → Translator”, or press [[Ctrl+Shift+Alt+T]] when nothing is selected in the editor.</value>
+    <comment>[[...]] marks keys to press, drawn as a key: keep the brackets, and name the keys as Visual Studio does. The menus are named as Visual Studio names them.</comment>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>Type or paste text, then select “Translate” or press [[Ctrl+Enter]]: the translation appears next to it. The language to translate into is chosen at the top of the window.</value>
+    <comment>[[...]] marks keys to press, drawn as a key: keep the brackets, and name the keys as Visual Studio does. The key is the one TranslateButtonTip names.</comment>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>In the Error List, select messages and choose “Translate Message” from the context menu.</value>
+    <comment>The Error List and the menu item are named as Visual Studio and Commands.vsct name them.</comment>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>Language model</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>The Gemma 4 language model translates right on your computer. It is downloaded once (3.5 to 5.4 GB), which the extension offers the first time something is to be translated. After that, everything works offline, and your code and text are sent nowhere.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>The model runs on the graphics card if there is one, and on the processor otherwise. The first translation after starting, or after a break, takes a few seconds while the model loads into memory.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>Translated text is saved on disk and appears at once the next time.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>Tools → Options → Visual Studio Translator:</value>
+    <comment>The menus are named as Visual Studio names them.</comment>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>Turns translation in the editor on or off.</value>
+    <comment>What SettingsTranslateTooltips is for, shown under that name.</comment>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>One of 13 languages; by default, the language Visual Studio is shown in.</value>
+    <comment>What SettingsTargetLanguage is for, shown under that name.</comment>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>Also translates errors and warnings in tooltips.</value>
+    <comment>What SettingsTranslateErrors is for, shown under that name.</comment>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>When it is off, the translation is shown below the original.</value>
+    <comment>What SettingsReplaceOriginal is for, shown under that name.</comment>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>Quality or light; by default, chosen by the computer's memory.</value>
+    <comment>What SettingsModel is for, shown under that name.</comment>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>Turn it off to keep the card free for other work.</value>
+    <comment>What SettingsUseGraphicsCard is for, shown under that name.</comment>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>Troubleshooting</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>Tooltips are not translated</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>Check that the model is downloaded (until it is, a bar at the top of Visual Studio offers to download it) and that “Translate tooltips” is on.</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>You chose “Don't ask again” when the model was offered. {0}</value>
+    <comment>Shown only to a user who chose NeverButton. {0}: the link HelpAskAgain.</comment>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>Offer it again</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>The download will be offered the next time something is translated.</value>
+    <comment>Takes the place of HelpDeclined once the link in it is pressed.</comment>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>Part of the text stays untranslated</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>Single words and code are not translated, and text already in the language you translate into stays as it is. If a translation fails the check, the original is shown.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>Translations appear slowly</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>On the processor, the model is several times slower. Turn on “Use the graphics card” or choose the light model.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>The logs are in {0}. They hold no text being translated.</value>
+    <comment>{0}: the folder of the logs, as a link that opens it.</comment>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Report a problem on GitHub</value>
+  </data>
 </root>

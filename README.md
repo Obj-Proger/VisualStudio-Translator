@@ -8,6 +8,8 @@ subscription, no code sent anywhere.
 
 - **Tooltips**, in every language Visual Studio supports: documentation, parameter descriptions, error and warning
   messages. Code in a tooltip keeps its colours and is never translated.
+- **Selected text** in the editor, such as a comment: press Ctrl+Shift+Alt+T or choose *Translate Selection* from the
+  context menu, and the translation appears beside it.
 - **Error List messages**: right-click an entry and choose *Translate Message*.
 - **Any text**, in the translator window: *View > Other Windows > Translator* (Ctrl+Shift+Alt+T).
 
@@ -27,7 +29,8 @@ Translation happens on your computer. The extension goes online only to download
 
 ## More
 
-- [Using the extension](docs/usage.md): what it does where, and its settings.
+- [Using the extension](docs/usage.md): what it does where, and its settings. The same guide is in Visual Studio,
+  in its language: *Help > Visual Studio Translator: How to Use*.
 - [Contributing](CONTRIBUTING.md): building from source and sending changes.
 
 ## License

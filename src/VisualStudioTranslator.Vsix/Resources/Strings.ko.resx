@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>번역기에서 열기</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>사용 방법</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator 사용 방법</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>설정 열기</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>편집기의 도구 설명</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>확장은 코드를 작성하는 동안 Visual Studio가 표시하는 문서를 자동으로 번역합니다. 아무것도 누를 필요가 없습니다.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>코드 위로 마우스를 가져가면</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>형식, 메서드 또는 매개 변수의 설명이 번역으로 바뀝니다. 번역을 준비하는 동안에는 도구 설명 아래에 가는 막대가 흐릅니다. [원문 표시] 링크를 누르면 원래 텍스트로 돌아갑니다. 밑줄이 그어진 코드에 표시되는 오류 메시지도 번역됩니다.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>호출의 인수를 입력할 때</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>메서드 시그니처를 보여 주는 도구 설명에서는 메서드와 현재 매개 변수의 설명이 번역됩니다. 시그니처 자체는 그대로 유지됩니다.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>완성 목록에서</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>목록 옆에 표시되는 선택한 항목의 설명이 번역됩니다.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>코드와 이름은 번역되지 않습니다. Visual Studio가 이러한 도구 설명을 표시하는 모든 프로그래밍 언어에서 작동합니다(C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python 등).</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>선택 영역 번역</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>편집기에서 주석 등의 텍스트를 선택하고 [[Ctrl+Shift+Alt+T]]를 누르거나 상황에 맞는 메뉴에서 [선택 영역 번역]을 선택하세요.</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>번역은 선택 영역 옆에 표시됩니다. 아래의 링크로 번역을 복사하거나 번역기 창에서 열 수 있습니다. [[Esc]]를 누르거나 커서를 움직이면 닫힙니다.</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>주석 기호와 문서 태그는 제외되고 텍스트만 번역됩니다. {0}자를 넘는 선택 영역은 번역기 창에서 바로 열립니다.</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>번역기 창</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>[보기] → [다른 창] → [번역기]에서 열거나, 편집기에서 아무것도 선택하지 않은 상태에서 [[Ctrl+Shift+Alt+T]]를 누르세요.</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>텍스트를 입력하거나 붙여 넣고 [번역]을 클릭하거나 [[Ctrl+Enter]]를 누르면 옆에 번역이 표시됩니다. 대상 언어는 창 위쪽에서 선택합니다.</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>오류 목록에서 메시지를 선택하고 상황에 맞는 메뉴에서 [메시지 번역]을 선택하세요.</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>언어 모델</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>번역은 Gemma 4 언어 모델이 사용자의 컴퓨터에서 직접 수행합니다. 모델은 한 번만 다운로드하면 되며(3.5~5.4GB), 처음으로 번역할 내용이 생기면 확장에서 다운로드를 제안합니다. 그 후에는 모든 기능이 인터넷 없이 작동하며 코드와 텍스트는 어디로도 전송되지 않습니다.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>모델은 그래픽 카드가 있으면 그래픽 카드에서, 없으면 프로세서에서 실행됩니다. 시작한 후나 한동안 쉰 후의 첫 번역은 모델을 메모리에 로드하는 동안 몇 초가 걸립니다.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>번역된 텍스트는 디스크에 저장되어 다음번에는 바로 표시됩니다.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>[도구] → [옵션] → [Visual Studio Translator]:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>편집기의 번역을 켜거나 끕니다.</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>13개 언어 중 하나이며, 기본값은 Visual Studio의 언어입니다.</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>도구 설명의 오류와 경고도 번역합니다.</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>끄면 번역이 원문 아래에 표시됩니다.</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>고품질 또는 경량이며, 기본적으로 컴퓨터의 메모리에 따라 선택됩니다.</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>끄면 그래픽 카드를 다른 작업에 사용할 수 있습니다.</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>문제 해결</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>도구 설명이 번역되지 않음</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>모델이 다운로드되었는지(다운로드되지 않았다면 Visual Studio 위쪽에 다운로드를 제안하는 표시줄이 나타남)와 [도구 설명 번역]이 켜져 있는지 확인하세요.</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>모델 다운로드를 제안했을 때 [다시 묻지 않음]을 선택했습니다. {0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>다시 제안</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>다음 번역 때 다운로드가 제안됩니다.</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>텍스트의 일부가 번역되지 않음</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>단어 하나와 코드는 번역되지 않으며, 이미 대상 언어로 된 텍스트는 그대로 유지됩니다. 번역이 검사를 통과하지 못하면 원문이 표시됩니다.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>번역이 느리게 표시됨</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>프로세서에서는 모델이 몇 배 느립니다. [그래픽 카드 사용]을 켜거나 경량 모델을 선택하세요.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>로그는 {0}에 있습니다. 번역 중인 텍스트는 포함되지 않습니다.</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>GitHub에서 문제 보고</value>
+  </data>
 </root>
