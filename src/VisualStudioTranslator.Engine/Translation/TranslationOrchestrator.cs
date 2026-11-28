@@ -229,8 +229,12 @@ internal sealed class TranslationOrchestrator(
                 ProtectedSegment protectedSegment = group.Members[0].Protected;
 
                 // Cleaned before validating and caching, so a stray character from the model is
-                // neither judged as part of the translation nor kept in the cache.
-                string translated = PlaceholderArtifacts.Clean(protectedSegment.Text, results[i] ?? string.Empty);
+                // neither judged as part of the translation nor kept in the cache, and a sentence the
+                // model began in lower case is kept with its capital.
+                string translated = InitialCapital.Match(
+                    protectedSegment.Text,
+                    PlaceholderArtifacts.Clean(protectedSegment.Text, results[i] ?? string.Empty),
+                    request.Languages.Target);
 
                 TranslationValidationResult validation = TranslationValidator.Validate(
                     protectedSegment, translated, options);
