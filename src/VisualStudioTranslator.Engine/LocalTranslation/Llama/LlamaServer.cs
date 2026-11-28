@@ -490,6 +490,12 @@ internal sealed class LlamaServer : IDisposable
         // One request at a time: translation is bound by the processor, and a second request
         // running alongside would only make both slower.
         "-np", "1",
+
+        // Gemma 4 attends to most of the text through a sliding window, whose memory the server otherwise keeps
+        // too small to go back to an earlier point in it, so it read every prompt from the start. Kept in full, the
+        // instruction shared by one segment and the next is read once (see ChatCompletionTranslator); for a model
+        // without such a window this changes nothing.
+        "--swa-full",
         .. place.DeviceArgument is { } device ? new[] { "--device", device } : [],
         "-ngl", LayersArgument(place.GpuLayers),
     ];

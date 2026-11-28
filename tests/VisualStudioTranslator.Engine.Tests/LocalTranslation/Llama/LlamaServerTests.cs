@@ -263,6 +263,16 @@ public sealed class LlamaServerTests : IDisposable
     }
 
     [Fact]
+    public async Task EnsureStartedAsync_KeepsTheWholeSlidingWindow_SoAnInstructionReadBeforeIsReused()
+    {
+        using LlamaServer server = Server();
+
+        await server.EnsureStartedAsync(Token);
+
+        _launcher.Started.Single().Arguments.Should().Contain("--swa-full");
+    }
+
+    [Fact]
     public async Task EnsureStartedAsync_CardThatAnswersRight_IsUsed()
     {
         using LlamaServer server = Server(gpuLayers: AllLayers);

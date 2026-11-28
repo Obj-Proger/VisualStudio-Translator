@@ -61,9 +61,11 @@ internal sealed class ChatCompletionTranslator(HttpClient client)
             // The same text must always translate the same way, or the cache would hold a matter of luck.
             ["temperature"] = 0,
 
-            // Reusing the server's state from the previous request saves time on the instruction, but the
-            // server documents that it can change the answer slightly. The same answer every time matters more.
-            ["cache_prompt"] = false,
+            // The instruction is the same from one segment to the next up to its last rules, so the server reads
+            // only what differs (it is started with --swa-full, see LlamaServer): on the processor that takes a
+            // segment from three seconds to two. A translation can then come out a word different from one made
+            // without it, as it can on another computer, but each text is translated once and kept in the cache.
+            ["cache_prompt"] = true,
 
             // A translation needs no reasoning written out first, and it would be cut off by the limit.
             ["chat_template_kwargs"] = new JsonObject { ["enable_thinking"] = false },
