@@ -76,7 +76,11 @@ internal sealed class CompletionTranslation
     private readonly IAsyncCompletionSession _session;
     private volatile bool _enabled;
     private int _generation;
-    private bool _toldOpaque;
+
+    private static int _watchedOnce;
+
+    // The outcomes already told in the log, by the item source's kind, so each is told once.
+    private static readonly HashSet<string> Told = [];
 
     public CompletionTranslation(IAsyncCompletionSession session)
     {
@@ -96,6 +100,11 @@ internal sealed class CompletionTranslation
             _enabled = settings.TranslateTooltips && settings.ResolvedTargetLanguage is not null && !_session.IsDismissed;
             if (_enabled)
             {
+                if (Interlocked.Exchange(ref _watchedOnce, 1) == 0)
+                {
+                    DiagnosticLog.Info(Source, "Watching completion lists.");
+                }
+
                 _session.ItemsUpdated += OnItemsUpdated;
                 _session.Dismissed += OnDismissed;
             }
@@ -129,14 +138,20 @@ internal sealed class CompletionTranslation
             object? description = await item.Source.GetDescriptionAsync(_session, item, CancellationToken.None)
                 .ConfigureAwait(false);
 
-            if (description is null || !IsCurrent(generation))
+            if (description is null)
+            {
+                TellOnce(item, "has no description");
+                return;
+            }
+
+            if (!IsCurrent(generation))
             {
                 return;
             }
 
             if (TooltipContent.IsOpaque(description))
             {
-                TellOpaqueOnce(description);
+                TellOnce(item, $"has its description drawn by {description.GetType().FullName}; it is left as it is");
                 return;
             }
 
@@ -144,11 +159,18 @@ internal sealed class CompletionTranslation
             List<TooltipLine> prose = [.. lines.Where(line => TooltipText.IsProse(line.Runs))];
             if (prose.Count == 0)
             {
+                TellOnce(item, $"has nothing to translate in the {lines.Count} lines of its description");
                 return;
             }
 
             IReadOnlyList<TranslatedLine> translated = await LineTranslation.TranslateAsync(lines, prose).ConfigureAwait(false);
-            if (translated.Count == 0 || !IsCurrent(generation))
+            if (translated.Count == 0)
+            {
+                TellOnce(item, "has a description that came back unchanged");
+                return;
+            }
+
+            if (!IsCurrent(generation))
             {
                 return;
             }
@@ -193,8 +215,20 @@ internal sealed class CompletionTranslation
         }
         else
         {
-            DiagnosticLog.Info(Source, "No popup showed the completion item's description exactly; it is left as it is.");
+            DiagnosticLog.Info(
+                Source, $"No popup showed the completion item's description exactly; it is left as it is. {Lines(translated)}");
         }
+    }
+
+    // The description's lines as read, each in quotes, cut short, to compare with what the popup shows.
+    private static string Lines(IReadOnlyList<TranslatedLine> translated)
+    {
+        const int MaxLength = 60;
+        return string.Join(" ", translated.Select(line =>
+        {
+            string text = line.Original.Text.Replace("\n", "\\n");
+            return "\"" + (text.Length <= MaxLength ? text : text.Substring(0, MaxLength) + "...") + "\"";
+        }));
     }
 
     // The popups open in Visual Studio's own process: the description is drawn in one, and only the one that holds its
@@ -211,13 +245,19 @@ internal sealed class CompletionTranslation
         }
     }
 
-    private void TellOpaqueOnce(object description)
+    private static void TellOnce(CompletionItem item, string outcome)
     {
-        if (!_toldOpaque)
+        string told = $"A completion item of {item.Source.GetType().FullName} {outcome}.";
+        bool first;
+
+        lock (Told)
         {
-            _toldOpaque = true;
-            DiagnosticLog.Info(
-                Source, $"A completion item's description is drawn by {description.GetType().FullName}; it is left as it is.");
+            first = Told.Add(told);
+        }
+
+        if (first)
+        {
+            DiagnosticLog.Info(Source, told);
         }
     }
 }
