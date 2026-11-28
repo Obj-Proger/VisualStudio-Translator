@@ -58,6 +58,7 @@ internal sealed class InPlaceTranslation
 
             TextBlock block = matches[0];
             List<Inline> original = [.. block.Inlines];
+            KeepBesideBullet(block);
 
             taken.Add(block);
             swaps.Add(new Swap(block, original, Translated(original, line)));
@@ -70,6 +71,44 @@ internal sealed class InPlaceTranslation
         }
 
         return new InPlaceTranslation(swaps);
+    }
+
+    // A list item is a wrap panel of its bullet and its text. Measured afresh with the whole width, a text that wraps
+    // asks for all of it, more than the bullet leaves, and the wrap panel puts it on a line of its own below the
+    // bullet. Held to what the bullet leaves, it wraps beside it instead, in the translation and the original alike.
+    private static void KeepBesideBullet(TextBlock block)
+    {
+        FrameworkElement text = block;
+        DependencyObject? parent = VisualTreeHelper.GetParent(block);
+
+        if (parent is StackPanel { Orientation: Orientation.Vertical } holder)
+        {
+            text = holder;
+            parent = VisualTreeHelper.GetParent(holder);
+        }
+
+        if (parent is not WrapPanel { Orientation: Orientation.Horizontal } item || item.ActualWidth <= 0)
+        {
+            return;
+        }
+
+        double before = 0;
+
+        foreach (UIElement child in item.Children)
+        {
+            if (ReferenceEquals(child, text))
+            {
+                double room = item.ActualWidth - before - text.Margin.Left - text.Margin.Right;
+                if (before > 0 && room > 0)
+                {
+                    text.MaxWidth = room;
+                }
+
+                return;
+            }
+
+            before += child.DesiredSize.Width;
+        }
     }
 
     // The panels a changed line sits in, each kind once, so that a line laid out oddly after the change, such as a
