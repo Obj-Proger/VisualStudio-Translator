@@ -85,14 +85,23 @@ public sealed class ChatCompletionTranslatorTests : IDisposable
     }
 
     [Fact]
-    public async Task TranslateAsync_AsksForTheSameAnswerEveryTime()
+    public async Task TranslateAsync_AsksForTheMostLikelyAnswer()
     {
         _server.Answer("Получает имя.");
 
         await TranslateAsync("Gets the name.");
 
         SentBody()["temperature"]!.GetValue<int>().Should().Be(0);
-        SentBody()["cache_prompt"]!.GetValue<bool>().Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task TranslateAsync_LetsTheServerReuseTheInstructionItReadBefore()
+    {
+        _server.Answer("Получает имя.");
+
+        await TranslateAsync("Gets the name.");
+
+        SentBody()["cache_prompt"]!.GetValue<bool>().Should().BeTrue();
     }
 
     [Fact]
