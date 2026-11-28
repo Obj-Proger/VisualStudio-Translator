@@ -13,6 +13,7 @@ using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.TextManager.Interop;
 using VisualStudioTranslator.Core.Documentation;
 using VisualStudioTranslator.Core.Languages;
+using VisualStudioTranslator.Vsix.Help;
 using VisualStudioTranslator.Vsix.Options;
 using VisualStudioTranslator.Vsix.Resources;
 using VisualStudioTranslator.Vsix.Service;
@@ -20,10 +21,11 @@ using VisualStudioTranslator.Vsix.Service;
 namespace VisualStudioTranslator.Vsix.TranslatorWindow;
 
 /// <summary>
-/// The commands that open the translator window, declared in <c>TranslatorWindow\Commands.vsct</c>: Translator in
-/// View &gt; Other Windows, Translate Selection in the editor's context menu, and Translate Message in the Error
-/// List's. The first two answer to Ctrl+Shift+Alt+T. In the editor, what is selected is translated in a tooltip beside
-/// it (see <see cref="SelectionTranslation"/>), or in the window when it is too long for one.
+/// The extension's commands, declared in <c>TranslatorWindow\Commands.vsct</c>: Translator in View &gt; Other Windows,
+/// Translate Selection in the editor's context menu, and Translate Message in the Error List's, which open the
+/// translator window; and Visual Studio Translator: How to Use in the Help menu (see <see cref="HowToUse"/>). The first
+/// two answer to Ctrl+Shift+Alt+T. In the editor, what is selected is translated in a tooltip beside it (see
+/// <see cref="SelectionTranslation"/>), or in the window when it is too long for one.
 /// </summary>
 internal static class TranslatorCommands
 {
@@ -31,6 +33,7 @@ internal static class TranslatorCommands
     public const int ShowTranslatorId = 0x0100;
     public const int TranslateSelectionId = 0x0101;
     public const int TranslateErrorMessageId = 0x0102;
+    public const int ShowHelpId = 0x0103;
 
     private const string Source = nameof(TranslatorCommands);
 
@@ -69,6 +72,14 @@ internal static class TranslatorCommands
             translateMessage.Enabled = errorList is IErrorList list && SelectedMessages(list).Count > 0;
         };
         commands.AddCommand(translateMessage);
+
+        commands.AddCommand(new MenuCommand(
+            (_, _) =>
+            {
+                ThreadHelper.ThrowIfNotOnUIThread();
+                HowToUse.Show(HelpSection.Tooltips);
+            },
+            new CommandID(CommandSet, ShowHelpId)));
     }
 
     private static void Run(AsyncPackage package, Func<Task> command) =>

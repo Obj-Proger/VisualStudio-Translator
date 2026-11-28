@@ -1,6 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
+using VisualStudioTranslator.Vsix.Help;
 using VisualStudioTranslator.Vsix.Options;
 using VisualStudioTranslator.Vsix.Service;
 using VisualStudioTranslator.Vsix.TranslatorWindow;
@@ -25,8 +26,8 @@ namespace VisualStudioTranslator.Vsix;
 [ProvideSettingsManifest(PackageRelativeManifestFile = @"Options\registration.json")]
 [ProvideOptionPage(typeof(GeneralOptionsPage), "Visual Studio Translator", "General", 0, 0, true, IsInUnifiedSettings = true)]
 
-// The translator window and the commands that open it (TranslatorWindow\Commands.vsct). It first opens as a tab
-// beside the Output window.
+// The translator window, the commands that open it and How to Use (TranslatorWindow\Commands.vsct). The window first
+// opens as a tab beside the Output window.
 [ProvideMenuResource("Menus.ctmenu", 1)]
 [ProvideToolWindow(typeof(TranslatorToolWindow), Style = VsDockStyle.Tabbed, Window = OutputWindowGuid)]
 public sealed class VisualStudioTranslatorPackage : AsyncPackage
@@ -48,6 +49,7 @@ public sealed class VisualStudioTranslatorPackage : AsyncPackage
     protected override async Task InitializeAsync(CancellationToken cancellationToken, IProgress<ServiceProgressData> progress)
     {
         await TranslatorOptions.Shared.AttachAsync(this).ConfigureAwait(false);
+        HowToUse.Attach(this);
         await TranslatorCommands.InitializeAsync(this, cancellationToken).ConfigureAwait(false);
 
         ActivityLog.LogInformation(nameof(VisualStudioTranslatorPackage), "Package initialized.");

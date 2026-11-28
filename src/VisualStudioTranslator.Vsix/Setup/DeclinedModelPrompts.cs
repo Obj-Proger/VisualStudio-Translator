@@ -3,7 +3,8 @@
 /// <summary>
 /// Remembers the languages the user said "don't ask again" about, so a model is never offered
 /// twice against their wishes. A plain file in the user's profile, one language per line: there is
-/// nothing here worth a settings store, and it can be edited or deleted by hand to be asked again.
+/// nothing here worth a settings store. How to Use deletes it when the user asks to be offered the model
+/// again, and it can be edited or deleted by hand as well.
 /// Language tags are kept in lowercase, so "ru-RU" and "ru-ru" are the same language.
 /// </summary>
 internal static class DeclinedModelPrompts
@@ -22,6 +23,32 @@ internal static class DeclinedModelPrompts
         lock (Sync)
         {
             return Read().Contains(key);
+        }
+    }
+
+    /// <summary>Whether the user said "don't ask again" about any language.</summary>
+    public static bool IsAnyDeclined()
+    {
+        lock (Sync)
+        {
+            return Read().Count > 0;
+        }
+    }
+
+    /// <summary>Forgets every "don't ask again". False when the file is still there.</summary>
+    public static bool Clear()
+    {
+        lock (Sync)
+        {
+            try
+            {
+                File.Delete(FilePath);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return !File.Exists(FilePath);
+            }
         }
     }
 

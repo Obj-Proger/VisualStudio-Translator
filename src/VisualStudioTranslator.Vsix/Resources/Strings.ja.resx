@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>翻訳ツールで開く</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>使い方</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator の使い方</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>エディターのツールヒント</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>この拡張機能は、コードを書いている間に Visual Studio が表示するドキュメントを自動的に翻訳します。操作は必要ありません。</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>コードにポインターを合わせたとき</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>型、メソッド、パラメーターの説明が翻訳に置き換わります。翻訳の準備中は、ツールヒントの下に細いバーが流れます。[原文を表示] リンクで元のテキストに戻せます。波線が付いたコードに表示されるエラー メッセージも翻訳されます。</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>呼び出しの引数を入力するとき</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>メソッドのシグネチャを表示するツールヒントでは、メソッドと現在のパラメーターの説明が翻訳されます。シグネチャ自体はそのままです。</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>入力候補一覧で</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>一覧の横に表示される、選択した項目の説明が翻訳されます。</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>コードと名前は翻訳されません。Visual Studio がこのようなツールヒントを表示するプログラミング言語であれば、どれでも動作します (C#、Visual Basic、F#、C++、JavaScript、TypeScript、Python など)。</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>選択範囲の翻訳</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>エディターでコメントなどのテキストを選択し、[[Ctrl+Shift+Alt+T]] キーを押すか、コンテキスト メニューの [選択範囲を翻訳] を選択します。</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>翻訳は選択範囲の横に表示されます。下のリンクで、翻訳をコピーしたり翻訳ツール ウィンドウで開いたりできます。[[Esc]] キーを押すか、カーソルを移動すると閉じます。</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>コメント記号とドキュメント タグは除かれ、テキストだけが翻訳されます。{0} 文字を超える選択範囲は、翻訳ツール ウィンドウで直接開きます。</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>翻訳ツール ウィンドウ</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>[表示] → [その他のウィンドウ] → [翻訳ツール] から開くか、エディターで何も選択していないときに [[Ctrl+Shift+Alt+T]] キーを押します。</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>テキストを入力するか貼り付けて、[翻訳] をクリックするか [[Ctrl+Enter]] キーを押すと、横に翻訳が表示されます。翻訳先の言語はウィンドウの上部で選択します。</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>エラー一覧でメッセージを選択し、コンテキスト メニューの [メッセージを翻訳] を選択します。</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>言語モデル</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>翻訳は Gemma 4 言語モデルがお使いのコンピューター上で行います。一度だけダウンロード (3.5 ～ 5.4 GB) が必要で、初めて翻訳するときに拡張機能から提案されます。その後はすべてオフラインで動作し、コードやテキストがどこかに送信されることはありません。</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>モデルは、グラフィックス カードがあればグラフィックス カードで、なければプロセッサで動作します。起動後や休止後の最初の翻訳は、モデルをメモリに読み込むため数秒かかります。</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>翻訳したテキストはディスクに保存され、次回からはすぐに表示されます。</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>[ツール] → [オプション] → [Visual Studio Translator]:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>エディターでの翻訳のオンとオフを切り替えます。</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>13 言語から選択します。既定では Visual Studio の言語です。</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>ツールヒント内のエラーと警告も翻訳します。</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>オフにすると、翻訳は原文の下に表示されます。</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>高品質または軽量です。既定ではコンピューターのメモリ量に応じて選択されます。</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>オフにすると、グラフィックス カードを他の作業に使えます。</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>トラブルシューティング</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>ツールヒントが翻訳されない</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>モデルがダウンロード済みであること (未ダウンロードの場合は、Visual Studio の上部にダウンロードを提案するバーが表示されます) と、[ツールヒントを翻訳する] がオンであることを確認してください。</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>モデルが提案されたときに [今後確認しない] を選択しました。{0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>もう一度提案する</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>次回の翻訳時にダウンロードが提案されます。</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>テキストの一部が翻訳されない</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>単独の単語やコードは翻訳されず、すでに翻訳先の言語で書かれたテキストはそのまま残ります。チェックに通らなかった翻訳の代わりに原文が表示されます。</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>翻訳の表示が遅い</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>プロセッサでは、モデルの動作が数倍遅くなります。[グラフィックス カードを使用する] をオンにするか、軽量モデルを選択してください。</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>ログは {0} にあります。翻訳対象のテキストは含まれません。</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>GitHub で問題を報告</value>
+  </data>
 </root>

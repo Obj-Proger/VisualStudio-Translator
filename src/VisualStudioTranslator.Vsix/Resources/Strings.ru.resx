@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Открыть в переводчике</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>Как пользоваться</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator — как пользоваться</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>Открыть настройки</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>Подсказки в редакторе</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>Расширение само переводит документацию, которую Visual Studio показывает, пока вы пишете код. Ничего нажимать не нужно.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>При наведении указателя на код</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>Описание типа, метода или параметра заменяется переводом. Пока он готовится, под подсказкой бежит тонкая полоска. Ссылка «Показать оригинал» возвращает исходный текст. Сообщения об ошибках над подчёркнутым кодом тоже переводятся.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>При вводе аргументов вызова</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>В подсказке с сигнатурами переводятся описания метода и текущего параметра. Сами сигнатуры остаются как есть.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>В списке автодополнения</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>Переводится описание выбранного элемента рядом со списком.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>Код и имена не переводятся. Работает в любом языке программирования, для которого Visual Studio показывает такие подсказки: C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python и других.</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>Перевод выделенного</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>Выделите текст в редакторе, например комментарий, и нажмите [[CTRL+SHIFT+ALT+T]] или выберите «Перевести выделенное» в контекстном меню.</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>Перевод появится рядом с выделением. Ссылки под ним копируют перевод или открывают его в окне переводчика. [[ESC]] или движение курсора закрывают подсказку.</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>Знаки комментариев и теги документации отбрасываются, переводится только текст. Выделение длиннее {0} символов сразу открывается в окне переводчика.</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>Окно переводчика</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>Откройте его через «Вид → Другие окна → Переводчик» или нажмите [[CTRL+SHIFT+ALT+T]], когда в редакторе ничего не выделено.</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>Наберите или вставьте текст и нажмите «Перевести» или [[CTRL+ВВОД]] — перевод появится рядом. Язык перевода выбирается вверху окна.</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>В списке ошибок выделите сообщения и выберите «Перевести сообщение» в контекстном меню.</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>Переводит языковая модель Gemma 4 прямо на вашем компьютере. Её нужно один раз скачать (3,5–5,4 ГБ): расширение предложит это при первом переводе. Дальше всё работает без интернета, а ваш код и текст никуда не отправляются.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>Модель считает на видеокарте, если она есть, иначе на процессоре. Первый перевод после запуска или перерыва в работе занимает несколько секунд, пока модель загружается в память.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>Переведённый текст сохраняется на диске и в следующий раз появляется сразу.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>Средства → Параметры → Visual Studio Translator:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>Включает и выключает перевод в редакторе.</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>Один из 13 языков; по умолчанию — язык Visual Studio.</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>Переводит и ошибки с предупреждениями в подсказках.</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>Если выключить, перевод показывается под оригиналом.</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>Качественная или лёгкая; по умолчанию выбирается по объёму памяти.</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>Выключите, чтобы освободить видеокарту для другой работы.</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>Если что-то не так</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>Подсказки не переводятся</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>Проверьте, что модель скачана (иначе вверху Visual Studio будет панель с предложением её скачать) и что включён параметр «Переводить подсказки».</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>Когда предлагалось скачать модель, вы выбрали «Больше не спрашивать». {0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>Предложить снова</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>Скачать модель будет предложено при следующем переводе.</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>Часть текста осталась без перевода</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>Отдельные слова и код не переводятся, текст на языке перевода остаётся как есть. Если перевод не прошёл проверку, показывается оригинал.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>Перевод появляется медленно</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>На процессоре модель работает в несколько раз медленнее. Включите «Использовать видеокарту» или выберите лёгкую модель.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>Журналы — в {0}, переводимого текста в них нет.</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Сообщить о проблеме на GitHub</value>
+  </data>
 </root>

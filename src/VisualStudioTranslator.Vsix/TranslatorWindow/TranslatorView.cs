@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.VisualStudio.PlatformUI;
@@ -8,6 +9,7 @@ using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Threading;
 using VisualStudioTranslator.Core.Languages;
 using VisualStudioTranslator.Core.Presentation;
+using VisualStudioTranslator.Vsix.Help;
 using VisualStudioTranslator.Vsix.Options;
 using VisualStudioTranslator.Vsix.Resources;
 using VisualStudioTranslator.Vsix.Translation;
@@ -23,7 +25,8 @@ namespace VisualStudioTranslator.Vsix.TranslatorWindow;
 /// the window is narrow, as when docked at the side (see <see cref="PaneLayout"/>). The limit is in characters of
 /// the environment font, so it holds for any font size and display scaling.</item>
 /// <item>The splitter between them keeps where the user left it, for each layout apart and between sessions.</item>
-/// <item>The bar at the top wraps rather than cuts off its buttons in a narrow window.</item>
+/// <item>The bar at the top wraps rather than cuts off its buttons in a narrow window. Its right end links to How to
+/// Use, which opens at the section on this window.</item>
 /// </list>
 /// </summary>
 internal sealed class TranslatorView : UserControl
@@ -93,6 +96,30 @@ internal sealed class TranslatorView : UserControl
         bar.Children.Add(_translate);
         bar.Children.Add(_copy);
 
+        // The way to How to Use, at the right end of the bar and level with its first row however the bar wraps: as
+        // tall as the language list, with the link centred in that height.
+        TextBlock helpLink = new() { VerticalAlignment = VerticalAlignment.Center };
+        helpLink.Inlines.Add(ThemedLink.Create(UiText.HowToUseLink, () =>
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            HowToUse.Show(HelpSection.Window);
+        }));
+
+        Border help = new()
+        {
+            Child = helpLink,
+            VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(Gap, Gap, Gap, Gap / 2),
+        };
+        help.SetBinding(MinHeightProperty, new Binding(nameof(ActualHeight)) { Source = _language });
+
+        Grid top = new();
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(help, 1);
+        top.Children.Add(bar);
+        top.Children.Add(help);
+
         _status = new TextBlock { Margin = new Thickness(Gap, Gap / 2, Gap, Gap), TextWrapping = TextWrapping.Wrap };
         _status.SetResourceReference(TextBlock.ForegroundProperty, EnvironmentColors.ToolWindowTextBrushKey);
 
@@ -111,7 +138,7 @@ internal sealed class TranslatorView : UserControl
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-        Place(layout, bar, 0);
+        Place(layout, top, 0);
         Place(layout, _panes, 1);
         Place(layout, _status, 2);
 

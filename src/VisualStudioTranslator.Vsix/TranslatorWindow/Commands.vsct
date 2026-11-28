@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The translator window's commands. Their identifiers are repeated in TranslatorCommands.cs. -->
+<!-- The extension's commands. Their identifiers are repeated in TranslatorCommands.cs. -->
 <CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <Extern href="stdidcmd.h" />
   <Extern href="vsshlids.h" />
@@ -18,6 +18,11 @@
       <!-- The same at the end of the Error List's context menu. -->
       <Group guid="guidCommandSet" id="ErrorListContextGroup" priority="0x0900">
         <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_ERRORLIST" />
+      </Group>
+
+      <!-- And a group of its own in the Help menu, where a user looks for how something is used. -->
+      <Group guid="guidCommandSet" id="HelpMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_HELP" />
       </Group>
     </Groups>
 
@@ -49,6 +54,16 @@
           <ButtonText>Translate Message</ButtonText>
         </Strings>
       </Button>
+
+      <!-- Opens How to Use (Help\HowToUseDialog.cs). -->
+      <Button guid="guidCommandSet" id="ShowHelp" priority="0x0100" type="Button">
+        <Parent guid="guidCommandSet" id="HelpMenuGroup" />
+        <Icon guid="ImageCatalogGuid" id="Translate" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings>
+          <ButtonText>Visual Studio Translator: How to Use</ButtonText>
+        </Strings>
+      </Button>
     </Buttons>
   </Commands>
 
@@ -64,9 +79,11 @@
     <GuidSymbol name="guidCommandSet" value="{f65b69ac-b42e-45bf-8783-64d40fa8a22b}">
       <IDSymbol name="EditorContextGroup" value="0x1020" />
       <IDSymbol name="ErrorListContextGroup" value="0x1021" />
+      <IDSymbol name="HelpMenuGroup" value="0x1022" />
       <IDSymbol name="ShowTranslator" value="0x0100" />
       <IDSymbol name="TranslateSelection" value="0x0101" />
       <IDSymbol name="TranslateErrorMessage" value="0x0102" />
+      <IDSymbol name="ShowHelp" value="0x0103" />
     </GuidSymbol>
 
     <!-- The text editor's scope for key bindings. -->

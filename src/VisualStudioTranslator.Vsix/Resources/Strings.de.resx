@@ -206,4 +206,139 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Im Übersetzer öffnen</value>
   </data>
+  <data name="HowToUseLink" xml:space="preserve">
+    <value>Anleitung</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Visual Studio Translator – Anleitung</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="OpenSettingsButton" xml:space="preserve">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data name="HelpTooltipsTitle" xml:space="preserve">
+    <value>QuickInfos im Editor</value>
+  </data>
+  <data name="HelpTooltipsIntro" xml:space="preserve">
+    <value>Die Erweiterung übersetzt die Dokumentation, die Visual Studio beim Schreiben von Code anzeigt. Sie müssen dafür nichts tun.</value>
+  </data>
+  <data name="HelpHoverTitle" xml:space="preserve">
+    <value>Beim Zeigen auf Code</value>
+  </data>
+  <data name="HelpHover" xml:space="preserve">
+    <value>Die Beschreibung eines Typs, einer Methode oder eines Parameters wird durch ihre Übersetzung ersetzt. Solange sie entsteht, läuft unter der QuickInfo ein schmaler Streifen. Der Link „Original anzeigen“ holt den Originaltext zurück. Auch Fehlermeldungen zu unterstrichenem Code werden übersetzt.</value>
+  </data>
+  <data name="HelpSignatureTitle" xml:space="preserve">
+    <value>Bei der Eingabe von Argumenten</value>
+  </data>
+  <data name="HelpSignature" xml:space="preserve">
+    <value>In der QuickInfo mit den Signaturen einer Methode werden die Beschreibungen der Methode und des aktuellen Parameters übersetzt. Die Signaturen selbst bleiben unverändert.</value>
+  </data>
+  <data name="HelpCompletionTitle" xml:space="preserve">
+    <value>In der Vervollständigungsliste</value>
+  </data>
+  <data name="HelpCompletion" xml:space="preserve">
+    <value>Die Beschreibung des ausgewählten Elements neben der Liste wird übersetzt.</value>
+  </data>
+  <data name="HelpTooltipsNote" xml:space="preserve">
+    <value>Code und Namen werden nicht übersetzt. Das funktioniert in jeder Programmiersprache, für die Visual Studio solche QuickInfos anzeigt: C#, Visual Basic, F#, C++, JavaScript, TypeScript, Python und weitere.</value>
+  </data>
+  <data name="HelpSelectionTitle" xml:space="preserve">
+    <value>Auswahl übersetzen</value>
+  </data>
+  <data name="HelpSelectionHow" xml:space="preserve">
+    <value>Markieren Sie Text im Editor, etwa einen Kommentar, und drücken Sie [[STRG+UMSCHALT+ALT+T]], oder wählen Sie im Kontextmenü „Auswahl übersetzen“.</value>
+  </data>
+  <data name="HelpSelectionResult" xml:space="preserve">
+    <value>Die Übersetzung erscheint neben der Auswahl. Mit den Links darunter kopieren Sie sie oder öffnen sie im Fenster „Übersetzer“. [[ESC]] oder eine Bewegung des Cursors schließt sie.</value>
+  </data>
+  <data name="HelpSelectionLimit" xml:space="preserve">
+    <value>Kommentarzeichen und Dokumentationstags werden weggelassen, übersetzt wird nur der Text. Eine Auswahl mit mehr als {0} Zeichen wird stattdessen im Fenster „Übersetzer“ geöffnet.</value>
+  </data>
+  <data name="HelpWindowTitle" xml:space="preserve">
+    <value>Fenster „Übersetzer“</value>
+  </data>
+  <data name="HelpWindowOpen" xml:space="preserve">
+    <value>Öffnen Sie es über „Ansicht → Weitere Fenster → Übersetzer“, oder drücken Sie [[STRG+UMSCHALT+ALT+T]], wenn im Editor nichts markiert ist.</value>
+  </data>
+  <data name="HelpWindowUse" xml:space="preserve">
+    <value>Geben Sie Text ein, oder fügen Sie ihn ein, und klicken Sie auf „Übersetzen“, oder drücken Sie [[STRG+EINGABE]]: Die Übersetzung erscheint daneben. Die Zielsprache wählen Sie oben im Fenster.</value>
+  </data>
+  <data name="HelpWindowErrors" xml:space="preserve">
+    <value>Markieren Sie in der Fehlerliste Meldungen, und wählen Sie im Kontextmenü „Meldung übersetzen“.</value>
+  </data>
+  <data name="HelpModelTitle" xml:space="preserve">
+    <value>Sprachmodell</value>
+  </data>
+  <data name="HelpModelLocal" xml:space="preserve">
+    <value>Das Sprachmodell Gemma 4 übersetzt direkt auf Ihrem Computer. Es wird einmalig heruntergeladen (3,5 bis 5,4 GB); die Erweiterung bietet das an, wenn zum ersten Mal etwas zu übersetzen ist. Danach funktioniert alles ohne Internet, und Ihr Code und Ihre Texte werden nirgendwohin gesendet.</value>
+  </data>
+  <data name="HelpModelSpeed" xml:space="preserve">
+    <value>Das Modell rechnet auf der Grafikkarte, sofern vorhanden, sonst auf dem Prozessor. Die erste Übersetzung nach dem Start oder nach einer Pause dauert einige Sekunden, während das Modell in den Arbeitsspeicher geladen wird.</value>
+  </data>
+  <data name="HelpModelCache" xml:space="preserve">
+    <value>Übersetzter Text wird auf dem Datenträger gespeichert und erscheint beim nächsten Mal sofort.</value>
+  </data>
+  <data name="HelpSettingsTitle" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="HelpSettingsWhere" xml:space="preserve">
+    <value>Extras → Optionen → Visual Studio Translator:</value>
+  </data>
+  <data name="HelpSettingTranslateTooltips" xml:space="preserve">
+    <value>Schaltet die Übersetzung im Editor ein oder aus.</value>
+  </data>
+  <data name="HelpSettingTargetLanguage" xml:space="preserve">
+    <value>Eine von 13 Sprachen; standardmäßig die Sprache von Visual Studio.</value>
+  </data>
+  <data name="HelpSettingTranslateErrors" xml:space="preserve">
+    <value>Übersetzt auch Fehler und Warnungen in QuickInfos.</value>
+  </data>
+  <data name="HelpSettingReplaceOriginal" xml:space="preserve">
+    <value>Ist die Option deaktiviert, wird die Übersetzung unter dem Original angezeigt.</value>
+  </data>
+  <data name="HelpSettingModel" xml:space="preserve">
+    <value>„Qualität“ oder „Leicht“; standardmäßig nach dem Arbeitsspeicher des Computers gewählt.</value>
+  </data>
+  <data name="HelpSettingUseGraphicsCard" xml:space="preserve">
+    <value>Deaktivieren Sie die Option, um die Grafikkarte für andere Arbeit frei zu halten.</value>
+  </data>
+  <data name="HelpTroubleshootingTitle" xml:space="preserve">
+    <value>Problembehandlung</value>
+  </data>
+  <data name="HelpNotTranslatedTitle" xml:space="preserve">
+    <value>QuickInfos werden nicht übersetzt</value>
+  </data>
+  <data name="HelpNotTranslated" xml:space="preserve">
+    <value>Prüfen Sie, ob das Modell heruntergeladen ist (andernfalls bietet eine Leiste oben in Visual Studio den Download an) und ob „QuickInfos übersetzen“ aktiviert ist.</value>
+  </data>
+  <data name="HelpDeclined" xml:space="preserve">
+    <value>Sie haben beim Angebot des Modells „Nicht mehr fragen“ gewählt. {0}</value>
+  </data>
+  <data name="HelpAskAgain" xml:space="preserve">
+    <value>Erneut anbieten</value>
+  </data>
+  <data name="HelpAskAgainDone" xml:space="preserve">
+    <value>Der Download wird bei der nächsten Übersetzung angeboten.</value>
+  </data>
+  <data name="HelpPartlyTitle" xml:space="preserve">
+    <value>Ein Teil des Texts bleibt unübersetzt</value>
+  </data>
+  <data name="HelpPartly" xml:space="preserve">
+    <value>Einzelne Wörter und Code werden nicht übersetzt, und Text, der bereits in der Zielsprache ist, bleibt, wie er ist. Besteht eine Übersetzung die Prüfung nicht, wird das Original angezeigt.</value>
+  </data>
+  <data name="HelpSlowTitle" xml:space="preserve">
+    <value>Übersetzungen erscheinen langsam</value>
+  </data>
+  <data name="HelpSlow" xml:space="preserve">
+    <value>Auf dem Prozessor ist das Modell um ein Mehrfaches langsamer. Aktivieren Sie „Grafikkarte verwenden“, oder wählen Sie das leichte Modell.</value>
+  </data>
+  <data name="HelpLogs" xml:space="preserve">
+    <value>Die Protokolle liegen in {0}. Sie enthalten keinen übersetzten Text.</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Problem auf GitHub melden</value>
+  </data>
 </root>
