@@ -41,7 +41,17 @@ internal sealed class LlamaInstallation(string root, RuntimePackage runtime, Mod
 
     public string ServerPath => Path.Combine(RuntimeDirectory, LlamaCatalog.ServerFileName);
 
-    public string ModelPath => Path.Combine(root, "models", Model.FileName);
+    /// <summary>
+    /// The environment variable that points the server at a model file of the developer's own instead of the
+    /// catalogue's, to compare models; nothing is downloaded for it. Translations are cached by the model file's name
+    /// and size, so each model's stay apart.
+    /// </summary>
+    public const string ModelOverrideVariable = "VST_LLAMA_MODEL";
+
+    public string ModelPath =>
+        Environment.GetEnvironmentVariable(ModelOverrideVariable) is { Length: > 0 } custom && File.Exists(custom)
+            ? custom
+            : Path.Combine(root, "models", Model.FileName);
 
     public string DownloadsDirectory => Path.Combine(root, "downloads");
 

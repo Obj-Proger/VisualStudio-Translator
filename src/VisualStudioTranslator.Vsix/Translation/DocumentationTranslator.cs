@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.Shell;
+﻿using System.Diagnostics;
+using Microsoft.VisualStudio.Shell;
 using StreamJsonRpc;
 using VisualStudioTranslator.Core.Concurrency;
 using VisualStudioTranslator.Core.Documentation;
@@ -90,6 +91,7 @@ internal sealed class DocumentationTranslator(EngineConnection connection)
             service = await connection.GetServiceAsync(timeout.Token).ConfigureAwait(false);
             await connection.SendLocalModelSettingsAsync(service, localModel, timeout.Token).ConfigureAwait(false);
 
+            Stopwatch elapsed = Stopwatch.StartNew();
             TranslateDocumentationResult result = await service.TranslateDocumentationAsync(
                 new TranslateDocumentationRequest
                 {
@@ -101,7 +103,7 @@ internal sealed class DocumentationTranslator(EngineConnection connection)
 
             DiagnosticLog.Info(
                 Source,
-                $"The Engine answered {result.Outcome}: {result.TranslatedCount} translated, {result.CachedCount} cached, {result.UnchangedCount} unchanged.");
+                $"The Engine answered {result.Outcome}: {result.TranslatedCount} translated, {result.CachedCount} cached, {result.UnchangedCount} unchanged, in {elapsed.ElapsedMilliseconds} ms.");
 
             if (result.TranslatedCount + result.CachedCount == 0)
             {
