@@ -1,7 +1,8 @@
-﻿using System.ComponentModel.Composition;
+﻿using System.Collections.Specialized;
+using System.ComponentModel.Composition;
 using System.Windows;
-using System.Windows.Interop;
 using System.Windows.Threading;
+using Microsoft.VisualStudio.Language.Intellisense;
 using Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion;
 using Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion.Data;
 using Microsoft.VisualStudio.Shell;
@@ -15,7 +16,8 @@ using VisualStudioTranslator.Vsix.Service;
 namespace VisualStudioTranslator.Vsix.Completion;
 
 // The completion broker is one for all of Visual Studio; it is watched from the first text view on, of any kind of
-// file, since that is the first moment a completion list can open.
+// file, since that is the first moment a completion list can open. Lists some language services still show the older
+// way, such as C++'s, never reach that broker: they are found among each view's IntelliSense sessions instead.
 [Export(typeof(IWpfTextViewCreationListener))]
 [ContentType("any")]
 [TextViewRole(PredefinedTextViewRoles.Interactive)]
@@ -24,16 +26,29 @@ internal sealed class CompletionTranslationListener : IWpfTextViewCreationListen
     private const string Source = nameof(CompletionTranslationListener);
 
     private readonly IAsyncCompletionBroker _broker;
+    private readonly IIntellisenseSessionStackMapService _stacks;
     private bool _watching;
 
     [ImportingConstructor]
-    public CompletionTranslationListener(IAsyncCompletionBroker broker)
+    public CompletionTranslationListener(IAsyncCompletionBroker broker, IIntellisenseSessionStackMapService stacks)
     {
         _broker = broker;
+        _stacks = stacks;
     }
 
     public void TextViewCreated(IWpfTextView textView)
     {
+        ThreadHelper.ThrowIfNotOnUIThread();
+
+        try
+        {
+            WatchSessions(textView);
+        }
+        catch (Exception ex)
+        {
+            DiagnosticLog.Error(Source, $"Watching a view's IntelliSense sessions failed: {ex}");
+        }
+
         if (_watching)
         {
             return;
@@ -45,6 +60,48 @@ internal sealed class CompletionTranslationListener : IWpfTextViewCreationListen
     }
 
     private static int _toldTriggered;
+    private static int _toldLegacy;
+
+    private void WatchSessions(IWpfTextView textView)
+    {
+        ThreadHelper.ThrowIfNotOnUIThread();
+
+        if (_stacks.GetStackForTextView(textView)?.Sessions is not INotifyCollectionChanged sessions)
+        {
+            return;
+        }
+
+        NotifyCollectionChangedEventHandler onChanged = (_, e) =>
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            OnSessionsChanged(textView, e);
+        };
+        sessions.CollectionChanged += onChanged;
+        textView.Closed += (_, _) => sessions.CollectionChanged -= onChanged;
+    }
+
+    private static void OnSessionsChanged(IWpfTextView textView, NotifyCollectionChangedEventArgs e)
+    {
+        try
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
+            foreach (ICompletionSession session in e.NewItems?.OfType<ICompletionSession>() ?? [])
+            {
+                if (Interlocked.Exchange(ref _toldLegacy, 1) == 0)
+                {
+                    DiagnosticLog.Info(
+                        Source, $"An older completion list opened in a view of {textView.TextBuffer.ContentType.TypeName}.");
+                }
+
+                _ = new LegacyCompletionTranslation(session);
+            }
+        }
+        catch (Exception ex)
+        {
+            DiagnosticLog.Error(Source, $"Watching an older completion list failed: {ex}");
+        }
+    }
 
     private static void OnCompletionTriggered(object sender, CompletionTriggeredEventArgs e)
     {
@@ -213,11 +270,11 @@ internal sealed class CompletionTranslation
             return;
         }
 
-        List<DependencyObject> popups = [.. VisiblePopups()];
+        List<DependencyObject> popups = [.. DescriptionPopups.Visible()];
 
         // The list tells of the same selection more than once as it is filtered: once one telling has put the
         // translation in, the others find it there and have nothing left to do.
-        if (popups.Any(popup => Holds(popup, translated[0].Text)))
+        if (popups.Any(popup => DescriptionPopups.Holds(popup, translated[0].Text)))
         {
             return;
         }
@@ -232,9 +289,9 @@ internal sealed class CompletionTranslation
 
         // Some lists draw the description otherwise than its source gives it, with lines broken or captions added:
         // the popup is then told by its text, and what it shows is read off the screen and translated instead.
-        if (popups.FirstOrDefault(popup => Holds(popup, translated[0].Original.Text)) is { } shown)
+        if (popups.FirstOrDefault(popup => DescriptionPopups.Holds(popup, translated[0].Original.Text)) is { } shown)
         {
-            _ = TranslateOnScreenAsync(shown, generation);
+            _ = DescriptionPopups.TranslateOnScreenAsync(shown, () => IsCurrent(generation));
             return;
         }
 
@@ -251,72 +308,8 @@ internal sealed class CompletionTranslation
         else
         {
             DiagnosticLog.Info(
-                Source, $"No popup showed the completion item's description exactly; it is left as it is. {Lines(translated)}");
-        }
-    }
-
-    // Whether the popup's text holds the line, spaces and line breaks aside.
-    private static bool Holds(DependencyObject popup, string line)
-    {
-        string wanted = Flattened(line);
-        string text = Flattened(string.Join(" ", TooltipVisuals.Within(popup).Select(block =>
-            string.Concat(block.Inlines.Select(TooltipVisuals.TextOf)))));
-        return wanted.Length > 0 && text.Contains(wanted);
-    }
-
-    private static string Flattened(string text) =>
-        string.Join(" ", text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-
-    // As signature help is translated: runs in a colour other than the text, or in bold, are code, and only lines
-    // with two words in a row are sentences.
-    private async Task TranslateOnScreenAsync(DependencyObject popup, int generation)
-    {
-        try
-        {
-            IReadOnlyList<TooltipLine> lines = ScreenText.Read(TooltipVisuals.Within(popup), [], codeByLook: true);
-            List<TooltipLine> prose = [.. lines.Where(line => TooltipText.IsProse(line.Runs) && TooltipText.HasSentence(line.Runs))];
-            if (prose.Count == 0)
-            {
-                return;
-            }
-
-            IReadOnlyList<TranslatedLine> translated = await LineTranslation.TranslateAsync(lines, prose).ConfigureAwait(false);
-            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
-
-            if (translated.Count > 0 && IsCurrent(generation) && InPlaceTranslation.TryApplyWithin(popup, translated) is null)
-            {
-                DiagnosticLog.Info(
-                    Source, $"The completion item's description, read off the screen, could not be put back. {Lines(translated)}");
-            }
-        }
-        catch (Exception ex)
-        {
-            DiagnosticLog.Error(Source, $"Translating a completion item's description off the screen failed: {ex}");
-        }
-    }
-
-    // The description's lines as read, each in quotes, cut short, to compare with what the popup shows.
-    private static string Lines(IReadOnlyList<TranslatedLine> translated)
-    {
-        const int MaxLength = 60;
-        return string.Join(" ", translated.Select(line =>
-        {
-            string text = line.Original.Text.Replace("\n", "\\n");
-            return "\"" + (text.Length <= MaxLength ? text : text.Substring(0, MaxLength) + "...") + "\"";
-        }));
-    }
-
-    // The popups open in Visual Studio's own process: the description is drawn in one, and only the one that holds its
-    // very lines is changed, never a window of Visual Studio's or another popup's text.
-    private static IEnumerable<DependencyObject> VisiblePopups()
-    {
-        foreach (PresentationSource source in PresentationSource.CurrentSources)
-        {
-            if (source is HwndSource { IsDisposed: false, RootVisual: UIElement { IsVisible: true } root }
-                && root.GetType().Name == "PopupRoot")
-            {
-                yield return root;
-            }
+                Source,
+                $"No popup showed the completion item's description exactly; it is left as it is. {DescriptionPopups.Lines(translated)}");
         }
     }
 
