@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using Microsoft.VisualStudio.Imaging;
 using Microsoft.VisualStudio.Shell;
 using VisualStudioTranslator.Vsix.Resources;
 
@@ -18,6 +19,9 @@ public sealed class TranslatorToolWindow : ToolWindowPane
         : base(null)
     {
         Caption = UiText.WindowCaption;
+
+        // The image catalogue's sign for translation, as its menu item has: "a" beside "あ".
+        BitmapImageMoniker = KnownMonikers.Translate;
         View = new TranslatorView();
         Content = View;
     }
