@@ -212,6 +212,20 @@ public sealed class TranslationOrchestratorTests
     }
 
     [Fact]
+    public async Task TranslateAsync_TranslationBegunInLowerCase_IsUsedAndCachedWithTheCapital()
+    {
+        FakeProvider provider = new(new Dictionary<string, string> { [Gets] = "получает текущее значение." });
+        TranslationOrchestrator orchestrator = Orchestrator(new MemoryTranslationCache());
+
+        TranslationResult first = await orchestrator.TranslateAsync(Request(Doc(Gets)), provider, Token);
+        TranslationResult again = await orchestrator.TranslateAsync(Request(Doc(Gets)), provider, Token);
+
+        Texts(first.Document).Single().Should().Be("Получает текущее значение.");
+        Texts(again.Document).Single().Should().Be("Получает текущее значение.");
+        provider.Calls.Should().ContainSingle();
+    }
+
+    [Fact]
     public async Task TranslateAsync_GlossaryTerm_IsKeptAndPartOfTheCacheKey()
     {
         FakeProvider provider = new(Translations);
