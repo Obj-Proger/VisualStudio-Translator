@@ -1,6 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Media;
+using VisualStudioTranslator.Vsix.Service;
 using TranslatedPiece = VisualStudioTranslator.Core.Documentation.TranslatedPiece;
 
 namespace VisualStudioTranslator.Vsix.QuickInfo;
@@ -64,9 +66,36 @@ internal sealed class InPlaceTranslation
         foreach (Swap swap in swaps)
         {
             swap.Show(translated: true);
+            DescribeLayoutOnce(swap.Block);
         }
 
         return new InPlaceTranslation(swaps);
+    }
+
+    // The panels a changed line sits in, each kind once, so that a line laid out oddly after the change, such as a
+    // list item whose text drops below its bullet, can be told from the log.
+    private static readonly HashSet<string> DescribedLayouts = [];
+
+    private static void DescribeLayoutOnce(TextBlock block)
+    {
+        const int Levels = 4;
+        List<string> chain = [];
+        DependencyObject? current = block;
+
+        for (int level = 0; level < Levels && current is not null; level++)
+        {
+            current = VisualTreeHelper.GetParent(current);
+            if (current is not null)
+            {
+                chain.Add(current.GetType().Name);
+            }
+        }
+
+        string layout = $"{block.TextWrapping}, width {(int)block.ActualWidth}, in {string.Join(" < ", chain)}";
+        if (DescribedLayouts.Add(layout))
+        {
+            DiagnosticLog.Info(nameof(InPlaceTranslation), $"A line changed in place: {layout}.");
+        }
     }
 
     /// <summary>Shows the original where the translation is, and the other way round.</summary>
