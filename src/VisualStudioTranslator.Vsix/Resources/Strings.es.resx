@@ -174,10 +174,10 @@
     <value>Automático, según la memoria del equipo</value>
   </data>
   <data name="SettingsModelQuality" xml:space="preserve">
-    <value>Calidad: Gemma 4 E4B, unos 5 GB</value>
+    <value>Calidad: Gemma 4 E4B, unos 5,4 GB</value>
   </data>
   <data name="SettingsModelLight" xml:space="preserve">
-    <value>Ligero: Gemma 4 E2B, unos 3,4 GB</value>
+    <value>Ligero: Gemma 4 E2B, unos 3,5 GB</value>
   </data>
   <data name="SettingsUseGraphicsCard" xml:space="preserve">
     <value>Usar la tarjeta gráfica</value>

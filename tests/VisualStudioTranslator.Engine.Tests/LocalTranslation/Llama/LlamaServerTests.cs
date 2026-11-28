@@ -45,12 +45,13 @@ public sealed class LlamaServerTests : IDisposable
         int gpuLayers = 0,
         GpuVerdict? verdict = null,
         IDeviceLister? devices = null,
-        GpuRanking? ranking = null) => new(
+        GpuRanking? ranking = null,
+        string modelPath = Model) => new(
         _launcher,
         new LlamaServerOptions
         {
             ExecutablePath = Executable,
-            ModelPath = Model,
+            ModelPath = modelPath,
             HealthPollInterval = TimeSpan.FromMilliseconds(5),
             StartupTimeout = startupTimeout ?? TimeSpan.FromSeconds(30),
             GpuLayers = gpuLayers,
@@ -94,6 +95,23 @@ public sealed class LlamaServerTests : IDisposable
     }
 
     private static int Port(ServerStartInfo info) => int.Parse(Argument(info, "--port"), CultureInfo.InvariantCulture);
+
+    // A model file, and beside it its draft model if asked for, in a folder of this test's own.
+    private (string Model, string Draft) ModelFiles(bool withDraft)
+    {
+        string directory = Path.GetDirectoryName(_verdictPath)!;
+        Directory.CreateDirectory(directory);
+        string model = Path.Combine(directory, "gemma-4-E4B-it.Q4_K_M.gguf");
+        string draft = Path.Combine(directory, "gemma-4-E4B-it.Q4_K_M.mtp.gguf");
+        File.WriteAllText(model, "model");
+
+        if (withDraft)
+        {
+            File.WriteAllText(draft, "draft");
+        }
+
+        return (model, draft);
+    }
 
     [Fact]
     public async Task EnsureStartedAsync_StartsTheServerWithTheModelOnThisMachineOnly()
@@ -260,6 +278,59 @@ public sealed class LlamaServerTests : IDisposable
 
         GpuLayers(_launcher.Started.Single()).Should().Be("0");
         _transport.Checks.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task EnsureStartedAsync_DraftModelBesideTheModel_IsUsed()
+    {
+        (string model, string draft) = ModelFiles(withDraft: true);
+        using LlamaServer server = Server(modelPath: model);
+
+        await server.EnsureStartedAsync(Token);
+
+        ServerStartInfo info = _launcher.Started.Single();
+        Argument(info, "--model-draft").Should().Be(draft);
+        Argument(info, "--spec-type").Should().Be("draft-mtp");
+        Argument(info, "--spec-draft-n-max").Should().Be("4");
+    }
+
+    [Fact]
+    public async Task EnsureStartedAsync_NoDraftModel_StartsWithoutOne()
+    {
+        (string model, _) = ModelFiles(withDraft: false);
+        using LlamaServer server = Server(modelPath: model);
+
+        await server.EnsureStartedAsync(Token);
+
+        _launcher.Started.Single().Arguments.Should().NotContain("--model-draft").And.NotContain("--spec-type");
+    }
+
+    [Fact]
+    public async Task EnsureStartedAsync_DraftModelArrivesWhileTheServerRuns_StartsItAgainWithIt()
+    {
+        (string model, string draft) = ModelFiles(withDraft: false);
+        using LlamaServer server = Server(modelPath: model);
+        await server.EnsureStartedAsync(Token);
+
+        File.WriteAllText(draft, "draft");
+        await server.EnsureStartedAsync(Token);
+        await server.EnsureStartedAsync(Token);
+
+        _launcher.Started.Should().HaveCount(2);
+        _launcher.Processes[0].Killed.Should().BeTrue();
+        Argument(_launcher.Started[1], "--model-draft").Should().Be(draft);
+    }
+
+    [Fact]
+    public async Task EnsureStartedAsync_RunningWithItsDraftModel_IsLeftAlone()
+    {
+        (string model, _) = ModelFiles(withDraft: true);
+        using LlamaServer server = Server(modelPath: model);
+
+        await server.EnsureStartedAsync(Token);
+        await server.EnsureStartedAsync(Token);
+
+        _launcher.Started.Should().ContainSingle();
     }
 
     [Fact]

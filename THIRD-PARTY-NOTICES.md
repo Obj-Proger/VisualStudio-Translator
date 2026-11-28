@@ -28,6 +28,7 @@ The Engine, the process that translates, is published self-contained and so carr
 |---|---|---|
 | [llama.cpp](https://github.com/ggml-org/llama.cpp), build b12317 for Windows x64 with Vulkan | GitHub releases of ggml-org/llama.cpp | MIT |
 | [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) or [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it) by Google DeepMind, as 4-bit GGUF files quantized by mradermacher | Hugging Face | Apache License 2.0 |
+| The model's draft model, [Gemma 4 E4B assistant](https://huggingface.co/google/gemma-4-E4B-it-assistant) or [Gemma 4 E2B assistant](https://huggingface.co/google/gemma-4-E2B-it-assistant) by Google DeepMind, as 8-bit GGUF files converted by Unsloth | Hugging Face | Apache License 2.0 |
 
 The files are checked against their SHA-256 hashes before they are used.
 

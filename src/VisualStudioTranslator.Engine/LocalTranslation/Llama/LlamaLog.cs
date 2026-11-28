@@ -7,8 +7,13 @@ namespace VisualStudioTranslator.Engine.LocalTranslation.Llama;
 internal static partial class LlamaLog
 {
     [LoggerMessage(
-        Level = LogLevel.Information, Message = "The model server is ready on {Place}, {Seconds:F1} s after it was started.")]
-    public static partial void ServerReady(this ILogger logger, double seconds, string place);
+        Level = LogLevel.Information,
+        Message = "The model server is ready on {Place} {Draft}, {Seconds:F1} s after it was started.")]
+    public static partial void ServerReady(this ILogger logger, double seconds, string place, string draft);
+
+    [LoggerMessage(
+        Level = LogLevel.Information, Message = "The model's draft model is there now; starting the model server again with it.")]
+    public static partial void DraftModelArrived(this ILogger logger);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "The model server failed on {Place}; trying the next place.")]
     public static partial void GpuUnusable(this ILogger logger, string place, Exception exception);

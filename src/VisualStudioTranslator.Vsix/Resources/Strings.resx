@@ -181,10 +181,10 @@
     <value>Automatic, by the computer's memory</value>
   </data>
   <data name="SettingsModelQuality" xml:space="preserve">
-    <value>Quality: Gemma 4 E4B, about 5 GB</value>
+    <value>Quality: Gemma 4 E4B, about 5.4 GB</value>
   </data>
   <data name="SettingsModelLight" xml:space="preserve">
-    <value>Light: Gemma 4 E2B, about 3.4 GB</value>
+    <value>Light: Gemma 4 E2B, about 3.5 GB</value>
   </data>
   <data name="SettingsUseGraphicsCard" xml:space="preserve">
     <value>Use the graphics card</value>

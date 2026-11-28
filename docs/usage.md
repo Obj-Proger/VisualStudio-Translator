@@ -33,11 +33,12 @@ shortcut. In the Error List, right-click entries and choose *Translate Message*.
 The first time something is to be translated, the extension offers to download the model and the runtime that runs
 it. Which model depends on your computer's memory:
 
-- **Gemma 4 E4B**, about 5.3 GB: the better translations, with 16 GB of memory or more;
-- **Gemma 4 E2B**, about 3.4 GB: faster and lighter, with less.
+- **Gemma 4 E4B**, about 5.4 GB: the better translations, with 16 GB of memory or more;
+- **Gemma 4 E2B**, about 3.5 GB: faster and lighter, with less.
 
-The model uses a graphics card when there is one (AMD, Intel or NVIDIA, built-in ones included) and the processor
-otherwise.
+Each comes with its draft model, about 100 MB of the size above: a small model that guesses a few words ahead for the
+big one to check, so translations come sooner and are no different. The model uses a graphics card when there is one
+(AMD, Intel or NVIDIA, built-in ones included) and the processor otherwise.
 
 ## Settings
 

@@ -8,6 +8,7 @@ namespace VisualStudioTranslator.Engine.LocalTranslation.Llama;
 /// <code>
 /// llama\runtime\&lt;build&gt;\llama-server.exe   the server and its libraries, one folder per build and backend
 /// llama\models\&lt;model&gt;.gguf               the model
+/// llama\models\&lt;model&gt;.mtp.gguf           its draft model, if it has one
 /// llama\downloads\                         archives while they download
 /// </code>
 /// <para>
@@ -48,10 +49,14 @@ internal sealed class LlamaInstallation(string root, RuntimePackage runtime, Mod
     /// </summary>
     public const string ModelOverrideVariable = "VST_LLAMA_MODEL";
 
-    public string ModelPath =>
-        Environment.GetEnvironmentVariable(ModelOverrideVariable) is { Length: > 0 } custom && File.Exists(custom)
-            ? custom
-            : Path.Combine(root, "models", Model.FileName);
+    public string ModelPath => OwnModel ?? CatalogModelPath;
+
+    /// <summary>
+    /// Where the model's draft model goes, or <see langword="null"/> when it has none or when the model is the
+    /// developer's own (<see cref="ModelOverrideVariable"/>): a draft model for that is theirs to put beside it.
+    /// </summary>
+    public string? DraftPath =>
+        OwnModel is null && Model.Draft is not null ? LlamaCatalog.DraftPathFor(CatalogModelPath) : null;
 
     public string DownloadsDirectory => Path.Combine(root, "downloads");
 
@@ -61,11 +66,15 @@ internal sealed class LlamaInstallation(string root, RuntimePackage runtime, Mod
     /// <summary>Where the order of the machine's graphics cards is remembered (see <see cref="GpuRanking"/>).</summary>
     public string GpuRankingPath => Path.Combine(root, "gpu-ranking.txt");
 
-    // The server is unpacked into a folder of its own and moved into place whole, and the model gets its final
-    // name only once verified, so either file being there means its whole package is.
+    // The server is unpacked into a folder of its own and moved into place whole, and the model and its draft model
+    // get their final names only once verified, so a file being there means the whole of it is.
     public bool IsRuntimeInstalled => File.Exists(ServerPath);
 
-    public bool IsModelInstalled => File.Exists(ModelPath);
+    /// <summary>
+    /// Whether the model is there, with its draft model if it has one. Translating needs only the model; the draft
+    /// model makes it faster.
+    /// </summary>
+    public bool IsModelInstalled => File.Exists(ModelPath) && (DraftPath is not { } draft || File.Exists(draft));
 
     public bool IsInstalled => IsRuntimeInstalled && IsModelInstalled;
 
@@ -81,4 +90,11 @@ internal sealed class LlamaInstallation(string root, RuntimePackage runtime, Mod
     /// costs no download.
     /// </summary>
     public void UseModel(ModelPackage chosen) => Volatile.Write(ref _model, chosen);
+
+    private string CatalogModelPath => Path.Combine(root, "models", Model.FileName);
+
+    private static string? OwnModel =>
+        Environment.GetEnvironmentVariable(ModelOverrideVariable) is { Length: > 0 } custom && File.Exists(custom)
+            ? custom
+            : null;
 }
