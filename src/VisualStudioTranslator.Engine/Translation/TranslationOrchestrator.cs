@@ -189,15 +189,46 @@ internal sealed class TranslationOrchestrator(
         TranslationRequest request, ITranslationProvider provider, List<Group> misses, CancellationToken cancellationToken)
     {
         TranslationValidationOptions options = TranslationValidationOptions.ForTarget(request.Languages.Target);
+        List<Group> again = [];
 
-        foreach (List<Group> batch in Batch(misses, provider.Capabilities))
+        Pass first = await TranslatePassAsync(request, provider, misses, options, again, cancellationToken).ConfigureAwait(false);
+
+        if (first.Stopped || again.Count == 0)
+        {
+            return first.Failure;
+        }
+
+        // Told which code each tag stands for, a model sometimes writes the tag again where the original only has the
+        // word, as "provider" for a parameter named provider. Asked once more without that legend, it copies each tag
+        // as often as the original has it.
+        logger.TranslationRetriedWithoutCodes(again.Count);
+        Pass second = await TranslatePassAsync(request, provider, again, options, retry: null, cancellationToken)
+            .ConfigureAwait(false);
+
+        return second.Failure;
+    }
+
+    // One round of requests over the groups. A translation turned down for its tags is put in retry, when there is one
+    // and the group had a legend to blame, instead of being rejected.
+    private async Task<Pass> TranslatePassAsync(
+        TranslationRequest request,
+        ITranslationProvider provider,
+        List<Group> groups,
+        TranslationValidationOptions options,
+        List<Group>? retry,
+        CancellationToken cancellationToken)
+    {
+        foreach (List<Group> batch in Batch(groups, provider.Capabilities))
         {
             IReadOnlyList<string> results;
 
             try
             {
                 results = await provider
-                    .TranslateAsync(request.Languages, [.. batch.Select(group => group.Source)], cancellationToken)
+                    .TranslateAsync(
+                        request.Languages,
+                        [.. batch.Select(group => retry is null ? WithoutCodes(group.Source) : group.Source)],
+                        cancellationToken)
                     .ConfigureAwait(false);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -207,18 +238,18 @@ internal sealed class TranslationOrchestrator(
             catch (TranslationProviderException exception)
             {
                 logger.ProviderFailed(provider.Info.Id, exception.Kind, exception);
-                return exception.Kind;
+                return new Pass(Stopped: true, exception.Kind);
             }
             catch (Exception exception)
             {
                 logger.ProviderBrokeContract(provider.Info.Id, exception);
-                return null;
+                return new Pass(Stopped: true, Failure: null);
             }
 
             if (results.Count != batch.Count)
             {
                 logger.ProviderReturnedWrongCount(provider.Info.Id, batch.Count, results.Count);
-                return ProviderFailureKind.InvalidResponse;
+                return new Pass(Stopped: true, ProviderFailureKind.InvalidResponse);
             }
 
             for (int i = 0; i < batch.Count; i++)
@@ -250,6 +281,14 @@ internal sealed class TranslationOrchestrator(
                     {
                         logger.AlreadyInTargetLanguage(group.Members[0].Segment.Id);
                     }
+                    else if (retry is not null && group.Source.Codes.Count > 0
+                        && validation.Issues
+                            .Where(issue => issue.Severity == ValidationSeverity.Error)
+                            .All(issue => IsAboutTags(issue.Kind)))
+                    {
+                        retry.Add(group);
+                        continue;
+                    }
                     else if (logger.IsEnabled(LogLevel.Warning))
                     {
                         logger.TranslationRejected(
@@ -269,8 +308,16 @@ internal sealed class TranslationOrchestrator(
             }
         }
 
-        return null;
+        return new Pass(Stopped: false, Failure: null);
     }
+
+    private static bool IsAboutTags(ValidationIssueKind kind) => kind is ValidationIssueKind.DuplicatedPlaceholder
+        or ValidationIssueKind.MissingPlaceholder
+        or ValidationIssueKind.UnexpectedPlaceholder
+        or ValidationIssueKind.UnbalancedWrapper;
+
+    // The same text and paragraphs around it, without the code behind each tag.
+    private static SourceText WithoutCodes(SourceText source) => new(source.Text) { Context = source.Context };
 
     // Splits the work to fit what the provider accepts per request. A text longer than the
     // character limit cannot be sent at all and stays untranslated.
@@ -359,6 +406,9 @@ internal sealed class TranslationOrchestrator(
 
     // All the segments of one document whose protected text is identical, and so share one
     // cache key and one translation.
+    // How a round of requests ended: whether it stopped the work, and on what failure, if one was recognized.
+    private readonly record struct Pass(bool Stopped, ProviderFailureKind? Failure);
+
     private sealed class Group(TranslationCacheKey key, SourceText source)
     {
         public TranslationCacheKey Key { get; } = key;

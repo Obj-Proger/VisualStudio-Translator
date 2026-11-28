@@ -22,6 +22,9 @@ internal static partial class TranslationLog
     [LoggerMessage(Level = LogLevel.Warning, Message = "The translation of segment {SegmentId} was rejected and its original text is kept: {Issues}. It is not asked for again for a while.")]
     public static partial void TranslationRejected(this ILogger logger, int segmentId, string issues);
 
+    [LoggerMessage(Level = LogLevel.Information, Message = "{Count} translation(s) came back with their tags wrong; asking again without saying what code each tag stands for.")]
+    public static partial void TranslationRetriedWithoutCodes(this ILogger logger, int count);
+
     [LoggerMessage(Level = LogLevel.Information, Message = "Segment {SegmentId} has {Length} characters, over the request limit of {Limit}; it is left untranslated.")]
     public static partial void SegmentTooLarge(this ILogger logger, int segmentId, int length, int limit);
 
