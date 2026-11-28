@@ -31,6 +31,11 @@ The projects:
 - `src/VisualStudioTranslator.Vsix`: the extension (.NET Framework 4.8);
 - `tests/`: tests for Core and the Engine.
 
+To try another model, point the `VST_LLAMA_MODEL` environment variable at its `.gguf` file and restart Visual Studio;
+the Engine loads it instead of the one chosen in the settings and downloads nothing for it. Translations are cached by
+the model file, so each model's are kept apart. The extension's log (`%LOCALAPPDATA%\VisualStudioTranslator\logs\vsix.log`)
+tells how long each translation took.
+
 ## Conventions
 
 - A build with `CI=true` treats warnings as errors, as GitHub Actions does; run it before you send changes.
