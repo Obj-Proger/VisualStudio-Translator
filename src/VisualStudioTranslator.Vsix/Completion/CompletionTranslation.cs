@@ -195,12 +195,22 @@ internal sealed class CompletionTranslation
             return;
         }
 
-        foreach (DependencyObject popup in VisiblePopups())
+        List<DependencyObject> popups = [.. VisiblePopups()];
+
+        foreach (DependencyObject popup in popups)
         {
             if (InPlaceTranslation.TryApplyWithin(popup, translated) is not null)
             {
                 return;
             }
+        }
+
+        // Some lists draw the description otherwise than its source gives it, with lines broken or captions added:
+        // the popup is then told by its text, and what it shows is read off the screen and translated instead.
+        if (popups.FirstOrDefault(popup => Shows(popup, translated)) is { } shown)
+        {
+            _ = TranslateOnScreenAsync(shown, generation);
+            return;
         }
 
         if (attempt < MaxAttempts)
@@ -217,6 +227,46 @@ internal sealed class CompletionTranslation
         {
             DiagnosticLog.Info(
                 Source, $"No popup showed the completion item's description exactly; it is left as it is. {Lines(translated)}");
+        }
+    }
+
+    // Whether the popup's text holds the description's first translated line, spaces and line breaks aside.
+    private static bool Shows(DependencyObject popup, IReadOnlyList<TranslatedLine> translated)
+    {
+        string wanted = Flattened(translated[0].Original.Text);
+        string text = Flattened(string.Join(" ", TooltipVisuals.Within(popup).Select(block =>
+            string.Concat(block.Inlines.Select(TooltipVisuals.TextOf)))));
+        return wanted.Length > 0 && text.Contains(wanted);
+    }
+
+    private static string Flattened(string text) =>
+        string.Join(" ", text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+    // As signature help is translated: runs in a colour other than the text, or in bold, are code, and only lines
+    // with two words in a row are sentences.
+    private async Task TranslateOnScreenAsync(DependencyObject popup, int generation)
+    {
+        try
+        {
+            IReadOnlyList<TooltipLine> lines = ScreenText.Read(TooltipVisuals.Within(popup), [], codeByLook: true);
+            List<TooltipLine> prose = [.. lines.Where(line => TooltipText.IsProse(line.Runs) && TooltipText.HasSentence(line.Runs))];
+            if (prose.Count == 0)
+            {
+                return;
+            }
+
+            IReadOnlyList<TranslatedLine> translated = await LineTranslation.TranslateAsync(lines, prose).ConfigureAwait(false);
+            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
+
+            if (translated.Count > 0 && IsCurrent(generation) && InPlaceTranslation.TryApplyWithin(popup, translated) is null)
+            {
+                DiagnosticLog.Info(
+                    Source, $"The completion item's description, read off the screen, could not be put back. {Lines(translated)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            DiagnosticLog.Error(Source, $"Translating a completion item's description off the screen failed: {ex}");
         }
     }
 
