@@ -215,6 +215,13 @@ internal sealed class CompletionTranslation
 
         List<DependencyObject> popups = [.. VisiblePopups()];
 
+        // The list tells of the same selection more than once as it is filtered: once one telling has put the
+        // translation in, the others find it there and have nothing left to do.
+        if (popups.Any(popup => Holds(popup, translated[0].Text)))
+        {
+            return;
+        }
+
         foreach (DependencyObject popup in popups)
         {
             if (InPlaceTranslation.TryApplyWithin(popup, translated) is not null)
@@ -225,7 +232,7 @@ internal sealed class CompletionTranslation
 
         // Some lists draw the description otherwise than its source gives it, with lines broken or captions added:
         // the popup is then told by its text, and what it shows is read off the screen and translated instead.
-        if (popups.FirstOrDefault(popup => Shows(popup, translated)) is { } shown)
+        if (popups.FirstOrDefault(popup => Holds(popup, translated[0].Original.Text)) is { } shown)
         {
             _ = TranslateOnScreenAsync(shown, generation);
             return;
@@ -248,10 +255,10 @@ internal sealed class CompletionTranslation
         }
     }
 
-    // Whether the popup's text holds the description's first translated line, spaces and line breaks aside.
-    private static bool Shows(DependencyObject popup, IReadOnlyList<TranslatedLine> translated)
+    // Whether the popup's text holds the line, spaces and line breaks aside.
+    private static bool Holds(DependencyObject popup, string line)
     {
-        string wanted = Flattened(translated[0].Original.Text);
+        string wanted = Flattened(line);
         string text = Flattened(string.Join(" ", TooltipVisuals.Within(popup).Select(block =>
             string.Concat(block.Inlines.Select(TooltipVisuals.TextOf)))));
         return wanted.Length > 0 && text.Contains(wanted);
