@@ -32,8 +32,9 @@ The projects:
 - `tests/`: tests for Core and the Engine.
 
 To try another model, point the `VST_LLAMA_MODEL` environment variable at its `.gguf` file and restart Visual Studio;
-the Engine loads it instead of the one chosen in the settings and downloads nothing for it. Translations are cached by
-the model file, so each model's are kept apart. The extension's log (`%LOCALAPPDATA%\VisualStudioTranslator\logs\vsix.log`)
+the Engine loads it instead of the one chosen in the settings and downloads nothing for it. A draft model put beside it
+as `<name>.mtp.gguf` is used with it (`--spec-type draft-mtp`). Translations are cached by the model file, so each
+model's are kept apart. The extension's log (`%LOCALAPPDATA%\VisualStudioTranslator\logs\vsix.log`)
 tells how long each translation took.
 
 ## Conventions

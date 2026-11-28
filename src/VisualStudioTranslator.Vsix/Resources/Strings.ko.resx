@@ -174,10 +174,10 @@
     <value>자동(컴퓨터 메모리에 따라)</value>
   </data>
   <data name="SettingsModelQuality" xml:space="preserve">
-    <value>고품질: Gemma 4 E4B, 약 5GB</value>
+    <value>고품질: Gemma 4 E4B, 약 5.4GB</value>
   </data>
   <data name="SettingsModelLight" xml:space="preserve">
-    <value>경량: Gemma 4 E2B, 약 3.4GB</value>
+    <value>경량: Gemma 4 E2B, 약 3.5GB</value>
   </data>
   <data name="SettingsUseGraphicsCard" xml:space="preserve">
     <value>그래픽 카드 사용</value>

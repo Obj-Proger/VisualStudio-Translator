@@ -174,7 +174,15 @@ internal sealed class LlamaServer : IDisposable
         {
             if (Current() is { Ready: true } ready && !ready.Process.HasExited)
             {
-                return;
+                if (ready.HasDraft || DraftBeside(ModelPath) is null)
+                {
+                    return;
+                }
+
+                // The model's draft model has arrived since this server started, as when its download failed and
+                // was tried again: a new server takes it up, on the same place, for every translation from now on.
+                _logger.DraftModelArrived();
+                Stop();
             }
 
             _places ??= await PlanAsync(cancellationToken).ConfigureAwait(false);
@@ -212,7 +220,10 @@ internal sealed class LlamaServer : IDisposable
 
             if (_logger.IsEnabled(LogLevel.Information))
             {
-                _logger.ServerReady(Stopwatch.GetElapsedTime(running.StartedAt).TotalSeconds, running.Place.Description);
+                _logger.ServerReady(
+                    Stopwatch.GetElapsedTime(running.StartedAt).TotalSeconds,
+                    running.Place.Description,
+                    running.HasDraft ? "with its draft model" : "without a draft model");
             }
         }
         finally
@@ -459,13 +470,14 @@ internal sealed class LlamaServer : IDisposable
 
             int port = FreePort();
             string apiKey = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
+            string? draft = DraftBeside(_modelPath);
             IServerProcess process;
 
             try
             {
                 process = _launcher.Start(new ServerStartInfo(
                     _options.ExecutablePath,
-                    Arguments(port, place),
+                    Arguments(port, place, draft),
                     new Dictionary<string, string> { [ApiKeyVariable] = apiKey }));
             }
             catch (Exception exception)
@@ -475,12 +487,12 @@ internal sealed class LlamaServer : IDisposable
                     ProviderFailureKind.Unavailable, "The model server could not be started.", exception);
             }
 
-            _running = new Running(process, port, apiKey, Stopwatch.GetTimestamp(), place);
+            _running = new Running(process, port, apiKey, Stopwatch.GetTimestamp(), place, draft is not null);
             return _running;
         }
     }
 
-    private string[] Arguments(int port, ComputePlace place) =>
+    private string[] Arguments(int port, ComputePlace place, string? draft) =>
     [
         "-m", _modelPath,
         "--host", Loopback,
@@ -498,7 +510,24 @@ internal sealed class LlamaServer : IDisposable
         "--swa-full",
         .. place.DeviceArgument is { } device ? new[] { "--device", device } : [],
         "-ngl", LayersArgument(place.GpuLayers),
+
+        // The draft model guesses a few words ahead and the model checks them all in one pass, so the translation is
+        // the model's own, only sooner, on a graphics card and on the processor alike: the draft model computes
+        // wherever the model does.
+        .. draft is null
+            ? []
+            : new[]
+            {
+                "--model-draft", draft,
+                "--spec-type", "draft-mtp",
+                "--spec-draft-n-max", LlamaCatalog.DraftTokens.ToString(CultureInfo.InvariantCulture),
+            },
     ];
+
+    // The model's draft model, if it lies beside the model (see LlamaCatalog.DraftPathFor). The installer puts it
+    // there whole, once it has been checked, so a file that is there is a file that is complete.
+    private static string? DraftBeside(string modelPath) =>
+        LlamaCatalog.DraftPathFor(modelPath) is var draft && File.Exists(draft) ? draft : null;
 
     // "auto" leaves it to the server to put on the card as many layers as its free memory holds and the rest on the
     // processor (llama.cpp fits them, on by default). A fixed number fails outright when the model does not fit, as
@@ -575,7 +604,8 @@ internal sealed class LlamaServer : IDisposable
         }
     }
 
-    private sealed class Running(IServerProcess process, int port, string apiKey, long startedAt, ComputePlace place)
+    private sealed class Running(
+        IServerProcess process, int port, string apiKey, long startedAt, ComputePlace place, bool hasDraft)
     {
         public IServerProcess Process { get; } = process;
 
@@ -586,6 +616,9 @@ internal sealed class LlamaServer : IDisposable
         public long StartedAt { get; } = startedAt;
 
         public ComputePlace Place { get; } = place;
+
+        /// <summary>Whether it was started with the model's draft model.</summary>
+        public bool HasDraft { get; } = hasDraft;
 
         /// <summary>Set once the server has answered. Read and written only by whoever holds the start gate.</summary>
         public bool Ready { get; set; }

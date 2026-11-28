@@ -10,41 +10,72 @@ public sealed class LlamaCatalogTests
 {
     private const long GiB = 1024L * 1024 * 1024;
 
-    public static TheoryData<string> Files => ["runtime", "quality", "light"];
+    public static TheoryData<string> Files => ["runtime", "quality", "light", "quality draft", "light draft"];
 
-    private static (DownloadSource Source, string FileName) Entry(string name) => name switch
+    public static TheoryData<string> Models => ["quality", "light"];
+
+    private static ModelPackage Model(string name) => name == "quality" ? LlamaCatalog.Quality : LlamaCatalog.Light;
+
+    private static DownloadSource Source(string name) => name switch
     {
-        "runtime" => (LlamaCatalog.Runtime.Source, LlamaCatalog.Runtime.ArchiveName),
-        "quality" => (LlamaCatalog.Quality.Source, LlamaCatalog.Quality.FileName),
-        _ => (LlamaCatalog.Light.Source, LlamaCatalog.Light.FileName),
+        "runtime" => LlamaCatalog.Runtime.Source,
+        "quality draft" => LlamaCatalog.Quality.Draft!,
+        "light draft" => LlamaCatalog.Light.Draft!,
+        _ => Model(name).Source,
     };
 
     [Theory]
     [MemberData(nameof(Files))]
     public void Entry_IsAnHttpsAddressWithASizeAndAFullChecksum(string name)
     {
-        DownloadSource source = Entry(name).Source;
+        DownloadSource source = Source(name);
 
         source.Url.Scheme.Should().Be(Uri.UriSchemeHttps);
         source.Size.Should().BePositive();
         source.Sha256.Should().MatchRegex("^[0-9a-f]{64}$");
     }
 
-    [Theory]
-    [MemberData(nameof(Files))]
-    public void Entry_AddressEndsInTheFileName(string name)
+    [Fact]
+    public void Runtime_AddressEndsInTheArchiveName()
     {
-        (DownloadSource source, string fileName) = Entry(name);
+        LlamaCatalog.Runtime.Source.Url.AbsolutePath.Should().EndWith("/" + LlamaCatalog.Runtime.ArchiveName);
+    }
 
-        source.Url.AbsolutePath.Should().EndWith("/" + fileName);
+    [Theory]
+    [MemberData(nameof(Models))]
+    public void Model_AddressEndsInTheFileName(string name)
+    {
+        Model(name).Source.Url.AbsolutePath.Should().EndWith("/" + Model(name).FileName);
     }
 
     [Theory]
     [InlineData("quality")]
     [InlineData("light")]
+    [InlineData("quality draft")]
+    [InlineData("light draft")]
     public void Model_IsPinnedToARevisionNotToWhateverIsLatest(string name)
     {
-        Entry(name).Source.Url.AbsolutePath.Should().MatchRegex("/resolve/[0-9a-f]{40}/");
+        Source(name).Url.AbsolutePath.Should().MatchRegex("/resolve/[0-9a-f]{40}/");
+    }
+
+    [Theory]
+    [MemberData(nameof(Models))]
+    public void Model_HasADraftModelMadeForIt(string name)
+    {
+        // "E4B" or "E2B", from "gemma-4-E4B-it.Q4_K_M.gguf": a draft model guesses for one size of Gemma 4 and is
+        // no use to another.
+        string size = Model(name).FileName.Split('-')[2];
+
+        size.Should().MatchRegex("^E[0-9]B$");
+        Path.GetFileName(Model(name).Draft!.Url.AbsolutePath).Should().Contain("-" + size + "-");
+    }
+
+    [Fact]
+    public void DraftPathFor_IsBesideTheModel()
+    {
+        string model = Path.Combine("models", "gemma-4-E4B-it.Q4_K_M.gguf");
+
+        LlamaCatalog.DraftPathFor(model).Should().Be(Path.Combine("models", "gemma-4-E4B-it.Q4_K_M.mtp.gguf"));
     }
 
     [Fact]

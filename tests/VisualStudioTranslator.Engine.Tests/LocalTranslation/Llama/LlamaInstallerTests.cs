@@ -20,10 +20,12 @@ public sealed class LlamaInstallerTests : IDisposable
     private static readonly Uri RuntimeAddress = new("https://github.example/llama-b1-bin-win-cpu-x64.zip");
     private static readonly Uri ModelAddress = new("https://models.example/model.gguf");
     private static readonly Uri OtherModelAddress = new("https://models.example/other.gguf");
+    private static readonly Uri DraftAddress = new("https://models.example/mtp-model.gguf");
 
     private readonly string _root = Path.Combine(Path.GetTempPath(), "vst-llama-install-" + Path.GetRandomFileName());
     private readonly byte[] _model = Encoding.UTF8.GetBytes("a model of a few bytes");
     private readonly byte[] _otherModel = Encoding.UTF8.GetBytes("another model, a little longer than the first");
+    private readonly byte[] _draft = Encoding.UTF8.GetBytes("its draft model");
     private readonly FakeNetwork _network = new();
     private readonly HttpClient _http;
     private long? _freeSpace;
@@ -78,6 +80,16 @@ public sealed class LlamaInstallerTests : IDisposable
             _root,
             new RuntimePackage("b1", "cpu", "llama-b1-bin-win-cpu-x64.zip", SourceOf(RuntimeAddress, _archive)),
             new ModelPackage("Test model", "model.gguf", modelChecksum is null ? model : model with { Sha256 = modelChecksum }));
+    }
+
+    // The same, with a model that has a draft model.
+    private LlamaInstallation InstallationWithDraft()
+    {
+        LlamaInstallation installation = Installation();
+        _network.Files[DraftAddress] = _draft;
+        installation.UseModel(installation.Model with { Draft = SourceOf(DraftAddress, _draft) });
+
+        return installation;
     }
 
     private ModelPackage OtherModel()
@@ -204,6 +216,69 @@ public sealed class LlamaInstallerTests : IDisposable
 
         (await FinishedAsync(installer)).State.Should().Be(ModelInstallState.Installed);
         _network.Requests.Should().Equal(ModelAddress);
+    }
+
+    [Fact]
+    public async Task GetStatusAsync_ModelWithADraftModel_CountsItInTheDownload()
+    {
+        LlamaInstallation installation = InstallationWithDraft();
+        using LlamaInstaller installer = Installer(installation);
+
+        ModelInstallStatus status = await installer.GetStatusAsync(EnglishToRussian, Token);
+
+        status.TotalBytes.Should().Be(_archive.Length + _model.Length + _draft.Length);
+    }
+
+    [Fact]
+    public async Task StartInstallAsync_ModelWithADraftModel_InstallsItBesideTheModel()
+    {
+        LlamaInstallation installation = InstallationWithDraft();
+        using LlamaInstaller installer = Installer(installation);
+
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+        ModelInstallStatus status = await FinishedAsync(installer);
+
+        status.State.Should().Be(ModelInstallState.Installed);
+        _network.Requests.Should().Equal(RuntimeAddress, ModelAddress, DraftAddress);
+        installation.DraftPath.Should().Be(LlamaCatalog.DraftPathFor(installation.ModelPath));
+        File.ReadAllBytes(installation.DraftPath!).Should().Equal(_draft);
+    }
+
+    [Fact]
+    public async Task StartInstallAsync_DraftModelDownloading_CountsTheModelAsDone()
+    {
+        LlamaInstallation installation = InstallationWithDraft();
+        using LlamaInstaller installer = Installer(installation);
+        TaskCompletionSource release = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        _network.Hold[DraftAddress] = release.Task;
+
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+        await _network.Arrived(DraftAddress).WaitAsync(Token);
+        ModelInstallStatus during = await installer.GetStatusAsync(EnglishToRussian, Token);
+        release.SetResult();
+        await FinishedAsync(installer);
+
+        during.State.Should().Be(ModelInstallState.Installing);
+        during.TotalBytes.Should().Be(_archive.Length + _model.Length + _draft.Length);
+        during.DoneBytes.Should().Be(_archive.Length + _model.Length);
+    }
+
+    [Fact]
+    public async Task StartInstallAsync_ModelThereButNotItsDraftModel_DownloadsOnlyTheDraftModel()
+    {
+        LlamaInstallation installation = InstallationWithDraft();
+        InstallRuntimeByHand(installation);
+        Directory.CreateDirectory(Path.GetDirectoryName(installation.ModelPath)!);
+        File.WriteAllBytes(installation.ModelPath, _model);
+        using LlamaInstaller installer = Installer(installation);
+
+        installation.IsInstalled.Should().BeFalse();
+        (await installer.GetStatusAsync(EnglishToRussian, Token)).TotalBytes.Should().Be(_draft.Length);
+
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+
+        (await FinishedAsync(installer)).State.Should().Be(ModelInstallState.Installed);
+        _network.Requests.Should().Equal(DraftAddress);
     }
 
     [Fact]

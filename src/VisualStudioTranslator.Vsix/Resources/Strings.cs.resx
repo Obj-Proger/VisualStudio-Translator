@@ -174,10 +174,10 @@
     <value>Automaticky, podle paměti počítače</value>
   </data>
   <data name="SettingsModelQuality" xml:space="preserve">
-    <value>Kvalitní: Gemma 4 E4B, přibližně 5 GB</value>
+    <value>Kvalitní: Gemma 4 E4B, přibližně 5,4 GB</value>
   </data>
   <data name="SettingsModelLight" xml:space="preserve">
-    <value>Odlehčený: Gemma 4 E2B, přibližně 3,4 GB</value>
+    <value>Odlehčený: Gemma 4 E2B, přibližně 3,5 GB</value>
   </data>
   <data name="SettingsUseGraphicsCard" xml:space="preserve">
     <value>Používat grafickou kartu</value>

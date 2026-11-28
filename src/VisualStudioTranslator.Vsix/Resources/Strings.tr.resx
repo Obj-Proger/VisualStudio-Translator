@@ -174,10 +174,10 @@
     <value>Otomatik, bilgisayarın belleğine göre</value>
   </data>
   <data name="SettingsModelQuality" xml:space="preserve">
-    <value>Kalite: Gemma 4 E4B, yaklaşık 5 GB</value>
+    <value>Kalite: Gemma 4 E4B, yaklaşık 5,4 GB</value>
   </data>
   <data name="SettingsModelLight" xml:space="preserve">
-    <value>Hafif: Gemma 4 E2B, yaklaşık 3,4 GB</value>
+    <value>Hafif: Gemma 4 E2B, yaklaşık 3,5 GB</value>
   </data>
   <data name="SettingsUseGraphicsCard" xml:space="preserve">
     <value>Ekran kartını kullan</value>

@@ -174,10 +174,10 @@
     <value>自动，根据计算机内存</value>
   </data>
   <data name="SettingsModelQuality" xml:space="preserve">
-    <value>高质量: Gemma 4 E4B，约 5 GB</value>
+    <value>高质量: Gemma 4 E4B，约 5.4 GB</value>
   </data>
   <data name="SettingsModelLight" xml:space="preserve">
-    <value>轻量: Gemma 4 E2B，约 3.4 GB</value>
+    <value>轻量: Gemma 4 E2B，约 3.5 GB</value>
   </data>
   <data name="SettingsUseGraphicsCard" xml:space="preserve">
     <value>使用显卡</value>

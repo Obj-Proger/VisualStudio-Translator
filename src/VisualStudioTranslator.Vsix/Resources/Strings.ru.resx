@@ -174,10 +174,10 @@
     <value>Автоматически, по объёму памяти компьютера</value>
   </data>
   <data name="SettingsModelQuality" xml:space="preserve">
-    <value>Качественная: Gemma 4 E4B, около 5 ГБ</value>
+    <value>Качественная: Gemma 4 E4B, около 5,4 ГБ</value>
   </data>
   <data name="SettingsModelLight" xml:space="preserve">
-    <value>Лёгкая: Gemma 4 E2B, около 3,4 ГБ</value>
+    <value>Лёгкая: Gemma 4 E2B, около 3,5 ГБ</value>
   </data>
   <data name="SettingsUseGraphicsCard" xml:space="preserve">
     <value>Использовать видеокарту</value>

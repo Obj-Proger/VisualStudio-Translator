@@ -17,7 +17,7 @@ Into English, Russian, German, French, Spanish, Italian, Portuguese (Brazil), Po
 ## Requirements
 
 - Windows x64 with Visual Studio 2022 17.14 or later, or Visual Studio 2026.
-- 3.4 to 5.3 GB of disk space for the model, which the extension offers to download the first time it is needed.
+- 3.5 to 5.4 GB of disk space for the model, which the extension offers to download the first time it is needed.
   A graphics card speeds it up; without one it runs on the processor.
 
 ## Privacy

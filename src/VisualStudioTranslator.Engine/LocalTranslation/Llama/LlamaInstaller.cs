@@ -7,8 +7,8 @@ using VisualStudioTranslator.Engine.LocalTranslation.Downloads;
 namespace VisualStudioTranslator.Engine.LocalTranslation.Llama;
 
 /// <summary>
-/// Installs the server and the model the local provider needs. One model serves every language, so the
-/// direction a caller asks about does not change the answer.
+/// Installs the server and the model the local provider needs, with the model's draft model when it has one. One
+/// model serves every language, so the direction a caller asks about does not change the answer.
 /// <list type="bullet">
 /// <item>Nothing touches the network until <see cref="StartInstallAsync"/>, which is only called after the user
 /// has agreed. Asking what is installed never does, and already says how much there is to download.</item>
@@ -56,7 +56,7 @@ internal sealed class LlamaInstaller(
                 return Task.FromResult(CurrentStatus());
             }
 
-            job = new Job(installation.Model, installation.ModelPath, BytesToDownload());
+            job = new Job(installation.Model, installation.ModelPath, installation.DraftPath, BytesToDownload());
             _job = job;
         }
 
@@ -103,7 +103,8 @@ internal sealed class LlamaInstaller(
 
     private long BytesToDownload() =>
         (installation.IsRuntimeInstalled ? 0 : installation.Runtime.Source.Size)
-        + (installation.IsModelInstalled ? 0 : installation.Model.Source.Size);
+        + (File.Exists(installation.ModelPath) ? 0 : installation.Model.Source.Size)
+        + (installation.DraftPath is { } draft && !File.Exists(draft) ? installation.Model.Draft!.Size : 0);
 
     // Runs in the background, so nothing may escape from it: an unhandled exception here would end the Engine.
     private async Task RunAsync(Job job)
@@ -124,6 +125,13 @@ internal sealed class LlamaInstaller(
             {
                 await downloader.DownloadAsync(
                     job.Model.Source, job.ModelPath, job.ProgressAfterFinished(), token).ConfigureAwait(false);
+                job.FinishPart(job.Model.Source.Size);
+            }
+
+            if (job.DraftPath is { } draft && job.Model.Draft is { } draftSource && !File.Exists(draft))
+            {
+                await downloader.DownloadAsync(draftSource, draft, job.ProgressAfterFinished(), token).ConfigureAwait(false);
+                job.FinishPart(draftSource.Size);
             }
 
             job.Finish(ModelInstallState.Installed, detail: null);
@@ -254,7 +262,7 @@ internal sealed class LlamaInstaller(
     };
 
     // One installation in progress, or the last one, with the model it was for.
-    private sealed class Job(ModelPackage model, string modelPath, long total)
+    private sealed class Job(ModelPackage model, string modelPath, string? draftPath, long total)
     {
         private readonly Lock _gate = new();
         private ModelInstallState _state = ModelInstallState.Installing;
@@ -265,6 +273,8 @@ internal sealed class LlamaInstaller(
         public ModelPackage Model => model;
 
         public string ModelPath => modelPath;
+
+        public string? DraftPath => draftPath;
 
         public bool IsInstalling
         {
