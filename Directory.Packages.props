@@ -14,7 +14,7 @@
   </ItemGroup>
   <!-- VisualStudioTranslator.Core -->
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'VisualStudioTranslator.Core'">
-    <PackageVersion Include="PolySharp" Version="1.16.0" />
+    <PackageVersion Include="PolySharp" Version="1.17.1" />
   </ItemGroup>
   <!-- VisualStudioTranslator.Engine -->
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'VisualStudioTranslator.Engine'">
@@ -30,7 +30,7 @@
     <PackageVersion Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" />
     <PackageVersion Include="Microsoft.VSSDK.BuildTools" Version="18.5.40034" />
     <PackageVersion Include="VSIX-SdkProjectAdapter" Version="4.0.0" />
-    <PackageVersion Include="PolySharp" Version="1.16.0" />
+    <PackageVersion Include="PolySharp" Version="1.17.1" />
   </ItemGroup>
   <!-- VisualStudioTranslator.Core.Tests -->
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'VisualStudioTranslator.Core.Tests'">
