@@ -144,6 +144,14 @@ internal static class UiText
 
     public static string HowToUseLink => Get();
 
+    public static string UnusedModelOffer => Get();
+
+    public static string RemoveUnusedButton => Get();
+
+    public static string KeepUnusedButton => Get();
+
+    public static string UnusedModelsRemoved => Get();
+
     public static string HelpTitle => Get();
 
     public static string CloseButton => Get();

@@ -79,7 +79,9 @@ public sealed class LlamaInstallerTests : IDisposable
         return new LlamaInstallation(
             _root,
             new RuntimePackage("b1", "cpu", "llama-b1-bin-win-cpu-x64.zip", SourceOf(RuntimeAddress, _archive)),
-            new ModelPackage("Test model", "model.gguf", modelChecksum is null ? model : model with { Sha256 = modelChecksum }));
+            new ModelPackage("Test model", "model.gguf", modelChecksum is null ? model : model with { Sha256 = modelChecksum }),
+            // The two the user can choose between, as the catalogue's are; only their file names matter here.
+            models: [new ModelPackage("Test model", "model.gguf", model), OtherModelPackage()]);
     }
 
     // The same, with a model that has a draft model.
@@ -95,7 +97,21 @@ public sealed class LlamaInstallerTests : IDisposable
     private ModelPackage OtherModel()
     {
         _network.Files[OtherModelAddress] = _otherModel;
-        return new ModelPackage("Other model", "other.gguf", SourceOf(OtherModelAddress, _otherModel));
+        return OtherModelPackage();
+    }
+
+    private ModelPackage OtherModelPackage() => new("Other model", "other.gguf", SourceOf(OtherModelAddress, _otherModel));
+
+    // Installs the first model, then the other one, as a user who changed their mind in the settings does.
+    private async Task<LlamaInstallation> BothInstalledAsync(LlamaInstaller installer, LlamaInstallation installation)
+    {
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+        (await FinishedAsync(installer)).State.Should().Be(ModelInstallState.Installed);
+        installation.UseModel(OtherModel());
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+        (await FinishedAsync(installer)).State.Should().Be(ModelInstallState.Installed);
+
+        return installation;
     }
 
     private LlamaInstaller Installer(LlamaInstallation installation) => new(
@@ -362,6 +378,90 @@ public sealed class LlamaInstallerTests : IDisposable
 
         status.State.Should().Be(ModelInstallState.NotInstalled);
         status.TotalBytes.Should().Be(_otherModel.Length);
+    }
+
+    [Fact]
+    public async Task GetStatusAsync_OnlyTheModelChosen_HasNothingUnused()
+    {
+        LlamaInstallation installation = Installation();
+        using LlamaInstaller installer = Installer(installation);
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+
+        ModelInstallStatus status = await FinishedAsync(installer);
+
+        status.State.Should().Be(ModelInstallState.Installed);
+        status.UnusedBytes.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task GetStatusAsync_ModelChosenBeforeStillOnDisk_SaysHowMuchItTakesUp()
+    {
+        LlamaInstallation installation = Installation();
+        using LlamaInstaller installer = Installer(installation);
+        string firstModel = installation.ModelPath;
+        await BothInstalledAsync(installer, installation);
+        File.WriteAllBytes(LlamaCatalog.DraftPathFor(firstModel), _draft);
+
+        ModelInstallStatus status = await installer.GetStatusAsync(EnglishToRussian, Token);
+
+        status.State.Should().Be(ModelInstallState.Installed);
+        status.UnusedBytes.Should().Be(_model.Length + _draft.Length);
+    }
+
+    [Fact]
+    public async Task RemoveUnusedModelsAsync_DeletesTheModelChosenBeforeAndItsDraftOnly()
+    {
+        LlamaInstallation installation = Installation();
+        using LlamaInstaller installer = Installer(installation);
+        string firstModel = installation.ModelPath;
+        await BothInstalledAsync(installer, installation);
+        string firstDraft = LlamaCatalog.DraftPathFor(firstModel);
+        File.WriteAllBytes(firstDraft, _draft);
+        string stranger = Path.Combine(Path.GetDirectoryName(firstModel)!, "mine.gguf");
+        File.WriteAllText(stranger, "a model of the user's own");
+
+        long freed = await installer.RemoveUnusedModelsAsync(Token);
+
+        freed.Should().Be(_model.Length + _draft.Length);
+        File.Exists(firstModel).Should().BeFalse();
+        File.Exists(firstDraft).Should().BeFalse();
+        File.ReadAllBytes(installation.ModelPath).Should().Equal(_otherModel);
+        File.Exists(stranger).Should().BeTrue();
+        (await installer.GetStatusAsync(EnglishToRussian, Token)).UnusedBytes.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task RemoveUnusedModelsAsync_NothingUnused_FreesNothing()
+    {
+        LlamaInstallation installation = Installation();
+        using LlamaInstaller installer = Installer(installation);
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+        await FinishedAsync(installer);
+
+        (await installer.RemoveUnusedModelsAsync(Token)).Should().Be(0);
+        File.Exists(installation.ModelPath).Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task RemoveUnusedModelsAsync_WhileInstalling_DeletesNothing()
+    {
+        LlamaInstallation installation = Installation();
+        using LlamaInstaller installer = Installer(installation);
+        string firstModel = installation.ModelPath;
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+        await FinishedAsync(installer);
+        installation.UseModel(OtherModel());
+        TaskCompletionSource release = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        _network.Hold[OtherModelAddress] = release.Task;
+        await installer.StartInstallAsync(EnglishToRussian, Token);
+        await _network.Arrived(OtherModelAddress).WaitAsync(Token);
+
+        long freed = await installer.RemoveUnusedModelsAsync(Token);
+        release.SetResult();
+        await FinishedAsync(installer);
+
+        freed.Should().Be(0);
+        File.Exists(firstModel).Should().BeTrue();
     }
 
     [Fact]

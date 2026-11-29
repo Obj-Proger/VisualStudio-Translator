@@ -11,9 +11,10 @@ public static class ProtocolVersion
 
     /// <summary>
     /// 1: added <c>TranslateDocumentationAsync</c>. 2: added the model installation methods.
-    /// 3: added <c>ApplyLocalModelSettingsAsync</c>. 4: added <c>TranslateTextAsync</c>.
+    /// 3: added <c>ApplyLocalModelSettingsAsync</c>. 4: added <c>TranslateTextAsync</c>. 5: added
+    /// <c>RemoveUnusedModelsAsync</c> and <c>ModelInstallStatus.UnusedBytes</c>.
     /// </summary>
-    public const int Minor = 4;
+    public const int Minor = 5;
 
     /// <summary>
     /// Whether a peer advertising <paramref name="otherMajor"/> as its major version

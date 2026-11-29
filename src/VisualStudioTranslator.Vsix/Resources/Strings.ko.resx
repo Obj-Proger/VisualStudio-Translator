@@ -350,4 +350,16 @@
   <data name="HelpReportProblem" xml:space="preserve">
     <value>GitHub에서 문제 보고</value>
   </data>
+  <data name="UnusedModelOffer" xml:space="preserve">
+    <value>이전에 사용한 모델이 아직 디스크에서 {0}를 차지하고 있으며 더 이상 사용되지 않습니다. 삭제할까요?</value>
+  </data>
+  <data name="RemoveUnusedButton" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="KeepUnusedButton" xml:space="preserve">
+    <value>유지</value>
+  </data>
+  <data name="UnusedModelsRemoved" xml:space="preserve">
+    <value>{0}를 확보했습니다.</value>
+  </data>
 </root>

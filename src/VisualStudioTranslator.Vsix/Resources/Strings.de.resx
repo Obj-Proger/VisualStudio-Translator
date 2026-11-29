@@ -350,4 +350,16 @@
   <data name="HelpReportProblem" xml:space="preserve">
     <value>Problem auf GitHub melden</value>
   </data>
+  <data name="UnusedModelOffer" xml:space="preserve">
+    <value>Das zuvor verwendete Modell belegt noch {0} auf dem Datenträger und wird nicht mehr verwendet. Löschen?</value>
+  </data>
+  <data name="RemoveUnusedButton" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="KeepUnusedButton" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="UnusedModelsRemoved" xml:space="preserve">
+    <value>Freigegeben: {0}.</value>
+  </data>
 </root>

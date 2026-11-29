@@ -61,4 +61,12 @@ public interface ITranslatorService
     /// Added in protocol version 1.4.
     /// </summary>
     Task<TranslateTextResult> TranslateTextAsync(TranslateTextRequest request, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Deletes the models chosen before that nothing uses now (<see cref="ModelInstallStatus.UnusedBytes"/>), and
+    /// returns how many bytes that freed. Does nothing while a model is being installed. Call it only when the user
+    /// asked: going back to such a model then means downloading it again.
+    /// Added in protocol version 1.5.
+    /// </summary>
+    Task<long> RemoveUnusedModelsAsync(CancellationToken cancellationToken);
 }

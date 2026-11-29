@@ -54,6 +54,12 @@ internal static partial class LlamaLog
     [LoggerMessage(Level = LogLevel.Warning, Message = "Installing the model server or the model failed.")]
     public static partial void InstallFailed(this ILogger logger, Exception exception);
 
+    [LoggerMessage(Level = LogLevel.Information, Message = "Removed {File}, of a model no longer used.")]
+    public static partial void UnusedModelRemoved(this ILogger logger, string file);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not remove {File}, of a model no longer used.")]
+    public static partial void UnusedModelNotRemoved(this ILogger logger, string file, Exception exception);
+
     [LoggerMessage(
         Level = LogLevel.Information,
         Message = "Translating locally with {Model} ({Choice}), graphics card {GraphicsCard}, from the next request on.")]

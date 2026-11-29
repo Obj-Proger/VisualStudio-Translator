@@ -41,4 +41,7 @@ internal static partial class Log
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Installing the model for {LanguagePair} was requested: {State}.")]
     public static partial void ModelInstallRequested(this ILogger logger, LanguagePair languagePair, ModelInstallState state);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Removing the models no longer used was requested: {Bytes} bytes freed.")]
+    public static partial void UnusedModelsRemoved(this ILogger logger, long bytes);
 }

@@ -13,6 +13,10 @@ internal sealed class FakeModelInstaller : IModelInstaller
 
     public List<LanguagePair> StartRequests { get; } = [];
 
+    public int RemoveRequests { get; private set; }
+
+    public long FreedBytes { get; set; }
+
     public Task<ModelInstallStatus> GetStatusAsync(LanguagePair pair, CancellationToken cancellationToken)
     {
         StatusRequests.Add(pair);
@@ -23,5 +27,11 @@ internal sealed class FakeModelInstaller : IModelInstaller
     {
         StartRequests.Add(pair);
         return Task.FromResult(Status with { State = ModelInstallState.Installing });
+    }
+
+    public Task<long> RemoveUnusedModelsAsync(CancellationToken cancellationToken)
+    {
+        RemoveRequests++;
+        return Task.FromResult(FreedBytes);
     }
 }

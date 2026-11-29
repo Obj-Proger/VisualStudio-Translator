@@ -52,6 +52,10 @@ big one to check, so translations come sooner and are no different. The model us
 (AMD, Intel or NVIDIA, built-in ones included) and the processor otherwise. The first translation after Visual Studio
 starts, or after a break, takes a few seconds while the model loads into memory.
 
+Choosing the other model in the settings downloads it the first time it is needed. Once it is in place, the bar that
+says so also offers to delete the model used before, to free its gigabytes; nothing is deleted without asking, and
+going back to that model later downloads it again.
+
 A text translated once comes from a cache on your disk the next time, and text already in the language you translate
 into is left as it is.
 
