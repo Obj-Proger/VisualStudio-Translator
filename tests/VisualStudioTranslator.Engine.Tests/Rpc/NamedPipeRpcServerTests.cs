@@ -95,9 +95,9 @@ public sealed class NamedPipeRpcServerTests
         await EventuallyAsync(() => tracker.Connected == 0);
     }
 
-    // Starts a real server on the named pipe, connects a real client to it, and hands the
-    // test a proxy for the contract. Tests in one class run one after another, so they can
-    // safely share the pipe name.
+    // Starts a real server on a named pipe, connects a real client to it, and hands the test a
+    // proxy for the contract. The pipe is the test's own: on the pipe the extension uses, the
+    // client reached the Engine of a running Visual Studio, and a test deleted a real model.
     private static async Task WithProxyAsync(
     ITranslationProvider[] providers,
     Func<ITranslatorService, Task> test,
@@ -114,14 +114,15 @@ public sealed class NamedPipeRpcServerTests
             providers,
             installer ?? new FakeModelInstaller(),
             localModel ?? new FakeLocalModelConfiguration());
+        string pipeName = "vst-test-" + Guid.NewGuid().ToString("N");
         NamedPipeRpcServer server = new(
-            service, tracker ?? new ClientTracker(TimeProvider.System), NullLogger<NamedPipeRpcServer>.Instance);
+            service, tracker ?? new ClientTracker(TimeProvider.System), NullLogger<NamedPipeRpcServer>.Instance, pipeName);
 
         await server.StartAsync(Token);
         try
         {
             await using NamedPipeClientStream client = new(
-                ".", NamedPipeRpcServer.PipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
+                ".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
             await client.ConnectAsync(5000, Token);
 
             using JsonRpc clientRpc = new(client, client);

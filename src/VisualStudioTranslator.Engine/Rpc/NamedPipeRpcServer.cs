@@ -14,11 +14,32 @@ namespace VisualStudioTranslator.Engine.Rpc;
 /// the Engine process is running. Each connection is reported to <see cref="ClientTracker"/>,
 /// which is what lets the Engine notice when the last client has gone.
 /// </summary>
-internal sealed class NamedPipeRpcServer(
-    ITranslatorService service,
-    ClientTracker clients,
-    ILogger<NamedPipeRpcServer> logger) : BackgroundService
+internal sealed class NamedPipeRpcServer : BackgroundService
 {
+    private readonly ITranslatorService _service;
+    private readonly ClientTracker _clients;
+    private readonly ILogger<NamedPipeRpcServer> _logger;
+    private readonly string _pipeName;
+
+    /// <summary>Listens on <see cref="PipeName"/>, the pipe the extension connects to.</summary>
+    public NamedPipeRpcServer(ITranslatorService service, ClientTracker clients, ILogger<NamedPipeRpcServer> logger)
+        : this(service, clients, logger, PipeName)
+    {
+    }
+
+    /// <summary>
+    /// Listens on a pipe of its own: for tests, which must never reach the Engine the user's Visual Studio is
+    /// running, and act on their real models.
+    /// </summary>
+    internal NamedPipeRpcServer(
+        ITranslatorService service, ClientTracker clients, ILogger<NamedPipeRpcServer> logger, string pipeName)
+    {
+        _service = service;
+        _clients = clients;
+        _logger = logger;
+        _pipeName = pipeName;
+    }
+
     /// <summary>
     /// The name of the pipe this Engine build listens on. Scoped to the current user and
     /// the wire protocol's major version, so an incompatible or stale Engine never
@@ -28,7 +49,7 @@ internal sealed class NamedPipeRpcServer(
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        logger.ListeningOnPipe(PipeName);
+        _logger.ListeningOnPipe(_pipeName);
 
         while (!stoppingToken.IsCancellationRequested)
         {
@@ -50,14 +71,14 @@ internal sealed class NamedPipeRpcServer(
 
     private async Task HandleConnectionAsync(NamedPipeServerStream pipe, CancellationToken stoppingToken)
     {
-        clients.ClientConnected();
+        _clients.ClientConnected();
 
         try
         {
             using (pipe)
             using (JsonRpc jsonRpc = new(pipe, pipe))
             {
-                jsonRpc.AddLocalRpcTarget(service);
+                jsonRpc.AddLocalRpcTarget(_service);
                 jsonRpc.StartListening();
 
                 try
@@ -70,19 +91,19 @@ internal sealed class NamedPipeRpcServer(
                 }
                 catch (Exception ex)
                 {
-                    logger.ClientConnectionEndedUnexpectedly(PipeName, ex);
+                    _logger.ClientConnectionEndedUnexpectedly(_pipeName, ex);
                 }
             }
         }
         finally
         {
-            clients.ClientDisconnected();
+            _clients.ClientDisconnected();
         }
     }
 
-    private static NamedPipeServerStream CreatePipe() =>
+    private NamedPipeServerStream CreatePipe() =>
         new(
-            PipeName,
+            _pipeName,
             PipeDirection.InOut,
             NamedPipeServerStream.MaxAllowedServerInstances,
             PipeTransmissionMode.Byte,
