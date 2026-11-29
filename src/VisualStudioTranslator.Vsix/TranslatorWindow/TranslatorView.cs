@@ -12,6 +12,7 @@ using VisualStudioTranslator.Core.Presentation;
 using VisualStudioTranslator.Vsix.Help;
 using VisualStudioTranslator.Vsix.Options;
 using VisualStudioTranslator.Vsix.Resources;
+using VisualStudioTranslator.Vsix.Setup;
 using VisualStudioTranslator.Vsix.Translation;
 
 namespace VisualStudioTranslator.Vsix.TranslatorWindow;
@@ -122,6 +123,7 @@ internal sealed class TranslatorView : UserControl
 
         _status = new TextBlock { Margin = new Thickness(Gap, Gap / 2, Gap, Gap), TextWrapping = TextWrapping.Wrap };
         _status.SetResourceReference(TextBlock.ForegroundProperty, EnvironmentColors.ToolWindowTextBrushKey);
+        ModelSetupPrompt.Shared.Installed += (_, _) => RetryForWantOfModel();
 
         // No line of its own, like the splitters between Visual Studio's panels; resized with the mouse, and not a
         // stop for Tab, which goes from the text to its translation.
@@ -393,6 +395,26 @@ internal sealed class TranslatorView : UserControl
         {
             _state.Language = tag;
         }
+    }
+
+    // Once the model is installed, a translation that failed for want of it is tried again, so the window does not go
+    // on saying the model is missing.
+    private void RetryForWantOfModel()
+    {
+        if (Tasks is not { } tasks)
+        {
+            return;
+        }
+
+        _ = tasks.RunAsync(async () =>
+        {
+            await tasks.SwitchToMainThreadAsync();
+
+            if (_status.Text == UiText.NoModel)
+            {
+                StartTranslation();
+            }
+        });
     }
 
     // Called on the UI thread only: from the window's own controls, and from the methods above.

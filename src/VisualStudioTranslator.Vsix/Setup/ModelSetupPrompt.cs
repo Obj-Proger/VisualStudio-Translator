@@ -39,11 +39,18 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
 
     private readonly object _sync = new();
 
-    // Per language: null once it has been dealt with this session, or the time of an attempt that has not
-    // got that far, which blocks another attempt until RetryAfter has passed.
+    // Per model: null once it has been dealt with this session, or the time of an attempt that has not got that
+    // far, which blocks another attempt until RetryAfter has passed. Per model and not per language, since one model
+    // serves every language: tooltips asking for "ru-RU" and the translator window for "ru" once put up two bars for
+    // the same download.
     private readonly Dictionary<string, DateTime?> _state = [];
 
     public static ModelSetupPrompt Shared { get; } = new(EngineConnection.Shared);
+
+    /// <summary>
+    /// Raised, on any thread, once a download the user agreed to has installed everything translating needs.
+    /// </summary>
+    public event EventHandler? Installed;
 
     /// <summary>
     /// Called when translating into <paramref name="targetLanguage"/> with <paramref name="localModel"/> found no
@@ -51,7 +58,7 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
     /// </summary>
     public void Offer(string targetLanguage, LocalModelSettings localModel)
     {
-        string key = targetLanguage.ToLowerInvariant() + "|" + localModel.Model;
+        string key = "model|" + localModel.Model;
 
         lock (_sync)
         {
@@ -202,6 +209,7 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
 
             if (status.State == ModelInstallState.Installed)
             {
+                Installed?.Invoke(this, EventArgs.Empty);
                 await ShowStatusAsync(string.Empty).ConfigureAwait(false);
                 await ShowInstalledAsync(runtimeOnly ? UiText.RuntimeInstalled : UiText.ModelInstalled).ConfigureAwait(false);
                 return;
