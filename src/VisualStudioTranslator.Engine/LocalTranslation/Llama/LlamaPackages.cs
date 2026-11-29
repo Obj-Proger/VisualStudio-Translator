@@ -108,6 +108,9 @@ internal static class LlamaCatalog
     /// </summary>
     public static string DraftPathFor(string modelPath) => Path.ChangeExtension(modelPath, ".mtp.gguf");
 
+    /// <summary>Every model of the catalogue, as the user can choose between them.</summary>
+    public static IReadOnlyList<ModelPackage> Models { get; } = [Quality, Light];
+
     /// <summary>The model that suits a machine with this much memory. Memory that cannot be told counts as little.</summary>
     public static ModelPackage ChooseModel(long totalMemoryBytes) =>
         totalMemoryBytes >= LightModelMemoryLimit ? Quality : Light;

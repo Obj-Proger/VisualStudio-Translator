@@ -350,4 +350,16 @@
   <data name="HelpReportProblem" xml:space="preserve">
     <value>Nahlásit problém na GitHubu</value>
   </data>
+  <data name="UnusedModelOffer" xml:space="preserve">
+    <value>Dříve používaný model stále zabírá na disku {0} a už se nepoužívá. Odstranit ho?</value>
+  </data>
+  <data name="RemoveUnusedButton" xml:space="preserve">
+    <value>Odstranit</value>
+  </data>
+  <data name="KeepUnusedButton" xml:space="preserve">
+    <value>Ponechat</value>
+  </data>
+  <data name="UnusedModelsRemoved" xml:space="preserve">
+    <value>Uvolněno {0}.</value>
+  </data>
 </root>

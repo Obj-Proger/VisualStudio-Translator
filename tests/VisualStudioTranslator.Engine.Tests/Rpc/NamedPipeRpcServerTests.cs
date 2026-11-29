@@ -159,6 +159,7 @@ public sealed class NamedPipeRpcServerTests
                 DoneBytes = 12_345_678,
                 SourceHosts = ["models.example.test", "files.example.test"],
                 RuntimeOnly = true,
+                UnusedBytes = 4_600_000_000,
                 Detail = null,
             },
         };
@@ -174,6 +175,7 @@ public sealed class NamedPipeRpcServerTests
                 status.DoneBytes.Should().Be(12_345_678);
                 status.SourceHosts.Should().Equal("models.example.test", "files.example.test");
                 status.RuntimeOnly.Should().BeTrue();
+                status.UnusedBytes.Should().Be(4_600_000_000);
                 status.Detail.Should().BeNull();
             },
             installer: installer);
@@ -188,5 +190,18 @@ public sealed class NamedPipeRpcServerTests
         await WithProxyAsync([], proxy => proxy.ApplyLocalModelSettingsAsync(settings, Token), localModel: localModel);
 
         localModel.Applied.Should().Equal(settings);
+    }
+
+    [Fact]
+    public async Task RemoveUnusedModelsAsync_RoundTripsOverNamedPipe()
+    {
+        FakeModelInstaller installer = new() { FreedBytes = 4_600_000_000 };
+
+        await WithProxyAsync(
+            [],
+            async proxy => (await proxy.RemoveUnusedModelsAsync(Token)).Should().Be(4_600_000_000),
+            installer: installer);
+
+        installer.RemoveRequests.Should().Be(1);
     }
 }

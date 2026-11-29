@@ -378,4 +378,19 @@
   <data name="HelpReportProblem" xml:space="preserve">
     <value>Report a problem on GitHub</value>
   </data>
+  <data name="UnusedModelOffer" xml:space="preserve">
+    <value>The model used before still takes up {0} on disk, and nothing uses it now. Delete it?</value>
+    <comment>{0}: the size, as SizeMegabytes or SizeGigabytes give it. Shown on the bar that says the new model is installed.</comment>
+  </data>
+  <data name="RemoveUnusedButton" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="KeepUnusedButton" xml:space="preserve">
+    <value>Keep</value>
+    <comment>Keeps the model chosen before on disk.</comment>
+  </data>
+  <data name="UnusedModelsRemoved" xml:space="preserve">
+    <value>Freed {0}.</value>
+    <comment>In the status bar. {0}: the size, as SizeMegabytes or SizeGigabytes give it.</comment>
+  </data>
 </root>

@@ -16,7 +16,9 @@ namespace VisualStudioTranslator.Engine.LocalTranslation.Llama;
 /// server stays the same.
 /// </para>
 /// </summary>
-internal sealed class LlamaInstallation(string root, RuntimePackage runtime, ModelPackage model)
+/// <param name="models">The models the user can choose between; the catalogue's when not given.</param>
+internal sealed class LlamaInstallation(
+    string root, RuntimePackage runtime, ModelPackage model, IReadOnlyList<ModelPackage>? models = null)
 {
     private ModelPackage _model = model;
     /// <summary>Folders that begin like this are a build being unpacked, not a build.</summary>
@@ -90,6 +92,42 @@ internal sealed class LlamaInstallation(string root, RuntimePackage runtime, Mod
     /// costs no download.
     /// </summary>
     public void UseModel(ModelPackage chosen) => Volatile.Write(ref _model, chosen);
+
+    /// <summary>
+    /// The files of the other models the user can choose, and of their draft models, that are on disk though nothing
+    /// uses them: what was downloaded for a model chosen before. Only those files, never anything else in the folder,
+    /// and none while the developer's own model is in use (<see cref="ModelOverrideVariable"/>).
+    /// </summary>
+    public IReadOnlyList<string> UnusedModelFiles()
+    {
+        if (OwnModel is not null)
+        {
+            return [];
+        }
+
+        List<string> files = [];
+
+        foreach (ModelPackage other in models ?? LlamaCatalog.Models)
+        {
+            if (string.Equals(other.FileName, Model.FileName, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            string path = Path.Combine(root, "models", other.FileName);
+            string[] candidates = [path, LlamaCatalog.DraftPathFor(path)];
+
+            foreach (string file in candidates)
+            {
+                if (File.Exists(file))
+                {
+                    files.Add(file);
+                }
+            }
+        }
+
+        return files;
+    }
 
     private string CatalogModelPath => Path.Combine(root, "models", Model.FileName);
 

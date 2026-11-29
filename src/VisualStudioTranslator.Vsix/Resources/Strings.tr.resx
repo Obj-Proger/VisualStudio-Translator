@@ -350,4 +350,16 @@
   <data name="HelpReportProblem" xml:space="preserve">
     <value>GitHub'da sorun bildir</value>
   </data>
+  <data name="UnusedModelOffer" xml:space="preserve">
+    <value>Önceden kullanılan model diskte hâlâ {0} yer kaplıyor ve artık kullanılmıyor. Silinsin mi?</value>
+  </data>
+  <data name="RemoveUnusedButton" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="KeepUnusedButton" xml:space="preserve">
+    <value>Sakla</value>
+  </data>
+  <data name="UnusedModelsRemoved" xml:space="preserve">
+    <value>Boşaltılan alan: {0}.</value>
+  </data>
 </root>

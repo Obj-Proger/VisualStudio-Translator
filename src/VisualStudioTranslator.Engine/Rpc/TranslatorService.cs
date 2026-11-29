@@ -134,6 +134,13 @@ internal sealed class TranslatorService(
         return status;
     }
 
+    public async Task<long> RemoveUnusedModelsAsync(CancellationToken cancellationToken)
+    {
+        long freed = await modelInstaller.RemoveUnusedModelsAsync(cancellationToken);
+        logger.UnusedModelsRemoved(freed);
+        return freed;
+    }
+
     public async Task ApplyLocalModelSettingsAsync(LocalModelSettings settings, CancellationToken cancellationToken)
     {
         // The wire is the one place a missing value can arrive from; it means the defaults.

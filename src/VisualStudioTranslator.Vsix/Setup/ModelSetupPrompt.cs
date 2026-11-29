@@ -3,6 +3,7 @@ using Microsoft.VisualStudio.Shell.Interop;
 using VisualStudioTranslator.Core.Languages;
 using VisualStudioTranslator.Core.Rpc;
 using VisualStudioTranslator.Vsix.Help;
+using VisualStudioTranslator.Vsix.Options;
 using VisualStudioTranslator.Vsix.Resources;
 using VisualStudioTranslator.Vsix.Service;
 
@@ -12,7 +13,9 @@ namespace VisualStudioTranslator.Vsix.Setup;
 /// Offers to download the language model that translating needs, and does it if the user agrees.
 /// Nothing is downloaded, and nothing is even looked up on the network, until they press the button:
 /// what is shown first is only the Engine's own knowledge that no model is installed. Once it is installed, a bar says
-/// so, with a link to How to Use, since that is the moment the user starts to wonder what the extension does.
+/// so, with a link to How to Use, since that is the moment the user starts to wonder what the extension does. When a
+/// model chosen before is still on disk, the same bar asks whether to delete it: gigabytes nothing uses are worth a
+/// question, but never deleted unasked, since going back to that model would mean downloading it again.
 /// <para>
 /// A direction is dealt with at most once per session for each model chosen: once the question has been asked,
 /// or turned out not to apply, or been declined for good. Choosing another model in the settings makes it a new
@@ -34,6 +37,10 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
     private static string NeverLabel => UiText.NeverButton;
 
     private static string TryAgainLabel => UiText.TryAgainButton;
+
+    private static string RemoveUnusedLabel => UiText.RemoveUnusedButton;
+
+    private static string KeepUnusedLabel => UiText.KeepUnusedButton;
 
     private static readonly TimeSpan RetryAfter = TimeSpan.FromSeconds(30);
 
@@ -211,7 +218,8 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
             {
                 Installed?.Invoke(this, EventArgs.Empty);
                 await ShowStatusAsync(string.Empty).ConfigureAwait(false);
-                await ShowInstalledAsync(runtimeOnly ? UiText.RuntimeInstalled : UiText.ModelInstalled).ConfigureAwait(false);
+                await ShowInstalledAsync(
+                    runtimeOnly ? UiText.RuntimeInstalled : UiText.ModelInstalled, localModel, status.UnusedBytes).ConfigureAwait(false);
                 return;
             }
 
@@ -227,28 +235,84 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
     }
 
     // The model is ready: said on a bar rather than in the status bar, where the end of a long download is easily
-    // missed, with the way to what the extension now does.
-    private static async Task ShowInstalledAsync(string message)
+    // missed, with the way to what the extension now does, and the question about a model chosen before if one is
+    // still on disk.
+    private async Task ShowInstalledAsync(string message, LocalModelSettings localModel, long unusedBytes)
     {
+        bool askAboutUnused = unusedBytes > 0;
+        string[] buttons = [];
+
+        if (askAboutUnused)
+        {
+            message += " " + UiText.Format(UiText.UnusedModelOffer, DescribeSize(unusedBytes));
+            buttons = [RemoveUnusedLabel, KeepUnusedLabel];
+        }
+
         InfoBarHandle? bar = null;
         bar = await InfoBars.ShowAsync(
             message,
-            buttons: [],
+            buttons,
             links: [UiText.HowToUseLink],
-            async _ =>
+            async label =>
             {
+                // The guide leaves an unanswered question on the bar, to be answered after reading.
+                if (label == UiText.HowToUseLink)
+                {
+                    if (!askAboutUnused && bar != null)
+                    {
+                        await bar.CloseAsync().ConfigureAwait(false);
+                    }
+
+                    await HowToUse.ShowAsync(HelpSection.Tooltips).ConfigureAwait(false);
+                    return;
+                }
+
                 if (bar != null)
                 {
                     await bar.CloseAsync().ConfigureAwait(false);
                 }
 
-                await HowToUse.ShowAsync(HelpSection.Tooltips).ConfigureAwait(false);
+                if (label == RemoveUnusedLabel)
+                {
+                    await RemoveUnusedAsync(localModel).ConfigureAwait(false);
+                }
             }).ConfigureAwait(false);
 
         // Nowhere to put a bar: the status bar says it, as it did before.
         if (bar is null)
         {
             await ShowStatusAsync(message).ConfigureAwait(false);
+        }
+    }
+
+    // The bar may have waited a long time for its answer. The Engine deletes every model but the one it was last told
+    // to use, so it is told the one chosen now, and nothing is deleted if that is no longer the one just installed:
+    // the "model used before" the bar spoke of would then be the one the user went back to.
+    private async Task RemoveUnusedAsync(LocalModelSettings installed)
+    {
+        try
+        {
+            LocalModelSettings chosen = (await TranslatorOptions.Shared.ReadAsync(CancellationToken.None).ConfigureAwait(false)).LocalModel;
+
+            if (chosen.Model != installed.Model)
+            {
+                DiagnosticLog.Info(Source, $"Not removing the models no longer used: the model chosen changed to {chosen.Model} meanwhile.");
+                return;
+            }
+
+            ITranslatorService service = await connection.GetServiceAsync(CancellationToken.None).ConfigureAwait(false);
+            await connection.SendLocalModelSettingsAsync(service, chosen, CancellationToken.None).ConfigureAwait(false);
+            long freed = await service.RemoveUnusedModelsAsync(CancellationToken.None).ConfigureAwait(false);
+            DiagnosticLog.Info(Source, $"Removing the models no longer used freed {freed} bytes.");
+
+            if (freed > 0)
+            {
+                await ShowStatusAsync(UiText.Format(UiText.UnusedModelsRemoved, DescribeSize(freed))).ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            DiagnosticLog.Error(Source, $"Removing the models no longer used failed: {ex}");
         }
     }
 

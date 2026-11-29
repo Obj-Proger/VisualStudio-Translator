@@ -54,6 +54,12 @@ public sealed record ModelInstallStatus
     /// </summary>
     public bool RuntimeOnly { get; init; }
 
+    /// <summary>
+    /// With <see cref="ModelInstallState.Installed"/>: how much of the disk models chosen before still take up, which
+    /// nothing uses now. 0 when there are none. Added in protocol version 1.5.
+    /// </summary>
+    public long UnusedBytes { get; init; }
+
     /// <summary>A short, user-facing reason for <see cref="ModelInstallState.Failed"/> and the other unsuccessful states. Never contains any of the user's text.</summary>
     public string? Detail { get; init; }
 }

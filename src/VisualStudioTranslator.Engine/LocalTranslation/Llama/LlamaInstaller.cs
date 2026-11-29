@@ -66,6 +66,41 @@ internal sealed class LlamaInstaller(
         return Task.FromResult(job.Snapshot());
     }
 
+    public Task<long> RemoveUnusedModelsAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        lock (_gate)
+        {
+            // A download may be writing beside them, and may be of one of them.
+            if (_job is { IsInstalling: true })
+            {
+                return Task.FromResult(0L);
+            }
+
+            long freed = 0;
+
+            foreach (string file in installation.UnusedModelFiles())
+            {
+                string name = Path.GetFileName(file);
+
+                try
+                {
+                    long size = new FileInfo(file).Length;
+                    File.Delete(file);
+                    freed += size;
+                    logger.UnusedModelRemoved(name);
+                }
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                {
+                    logger.UnusedModelNotRemoved(name, exception);
+                }
+            }
+
+            return Task.FromResult(freed);
+        }
+    }
+
     /// <summary>Stops an installation that is still running; what it had downloaded is kept for next time.</summary>
     public void Dispose()
     {
@@ -83,7 +118,11 @@ internal sealed class LlamaInstaller(
 
         if (installation.IsInstalled)
         {
-            return new ModelInstallStatus { State = ModelInstallState.Installed };
+            return new ModelInstallStatus
+            {
+                State = ModelInstallState.Installed,
+                UnusedBytes = SizeOf(installation.UnusedModelFiles()),
+            };
         }
 
         // A job that ended badly is remembered, so the client can say why. One for a model no longer chosen
@@ -100,6 +139,25 @@ internal sealed class LlamaInstaller(
             SourceHosts = HostsToDownloadFrom(),
             RuntimeOnly = installation.IsModelInstalled,
         };
+    }
+
+    // A file that went away meanwhile counts as nothing.
+    private static long SizeOf(IReadOnlyList<string> files)
+    {
+        long total = 0;
+
+        foreach (string file in files)
+        {
+            try
+            {
+                total += new FileInfo(file).Length;
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
+
+        return total;
     }
 
     // Where the missing files come from: the user is told only of the places there is something to fetch from.

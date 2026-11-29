@@ -20,4 +20,10 @@ internal interface IModelInstaller
     /// This is the call that reaches out to the model server, so it is made only after the user agreed.
     /// </summary>
     Task<ModelInstallStatus> StartInstallAsync(LanguagePair pair, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Deletes the models chosen before that nothing uses now, unless a model is being installed, and returns how
+    /// many bytes that freed.
+    /// </summary>
+    Task<long> RemoveUnusedModelsAsync(CancellationToken cancellationToken);
 }
