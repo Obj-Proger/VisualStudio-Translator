@@ -45,3 +45,11 @@ tells how long each translation took.
 - Follow the style the code already has; `.editorconfig` describes it.
 - The extension's own words are in `src/VisualStudioTranslator.Vsix/Resources/Strings*.resx`, in every language it
   speaks; a new text needs all of them.
+
+## Releasing
+
+1. Raise `Version` in `Directory.Build.props` and add its section to `CHANGELOG.md`, with the date; commit and push.
+2. Tag that commit `v<version>` and push the tag: `git tag v1.0.1` and `git push origin v1.0.1`.
+3. The *Release* workflow builds and tests it and publishes the `.vsix` as a GitHub release, with the changelog's
+   section as its notes. It stops if the tag and the version differ or the section is missing.
+4. Upload the same `.vsix` to the Visual Studio Marketplace.
