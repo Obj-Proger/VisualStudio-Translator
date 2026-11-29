@@ -3,7 +3,7 @@
 What changes from one version of Visual Studio Translator to the next. Versions follow
 [Semantic Versioning](https://semver.org): a fix raises the last number, a new feature the middle one.
 
-## [1.0.0]
+## [1.0.0] - 2026-11-29
 
 The first release.
 
