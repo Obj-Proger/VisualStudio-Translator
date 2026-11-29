@@ -115,8 +115,14 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
                 return;
             }
 
-            string message = UiText.Format(
-                UiText.ModelOffer, DisplayName(targetLanguage), DescribeSize(status.TotalBytes), status.SourceHost ?? string.Empty);
+            // A user who has the model is asked only about the program that runs it, which is what is missing.
+            string message = status.RuntimeOnly
+                ? UiText.Format(UiText.RuntimeOffer, DescribeSize(status.TotalBytes), DescribeHosts(status.SourceHosts))
+                : UiText.Format(
+                    UiText.ModelOffer,
+                    DisplayName(targetLanguage),
+                    DescribeSize(status.TotalBytes),
+                    DescribeHosts(status.SourceHosts));
 
             InfoBarHandle? bar = null;
             bar = await InfoBars.ShowAsync(
@@ -158,6 +164,11 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
         {
             ITranslatorService service = await connection.GetServiceAsync(CancellationToken.None).ConfigureAwait(false);
             await connection.SendLocalModelSettingsAsync(service, localModel, CancellationToken.None).ConfigureAwait(false);
+
+            // Whether only the program that runs the model is fetched, for the words the end is told in.
+            bool runtimeOnly = (await service
+                .GetModelStatusAsync(SourceLanguage, targetLanguage, CancellationToken.None).ConfigureAwait(false)).RuntimeOnly;
+
             ModelInstallStatus status = await service
                 .StartModelInstallAsync(SourceLanguage, targetLanguage, CancellationToken.None).ConfigureAwait(false);
 
@@ -192,7 +203,7 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
             if (status.State == ModelInstallState.Installed)
             {
                 await ShowStatusAsync(string.Empty).ConfigureAwait(false);
-                await ShowInstalledAsync().ConfigureAwait(false);
+                await ShowInstalledAsync(runtimeOnly ? UiText.RuntimeInstalled : UiText.ModelInstalled).ConfigureAwait(false);
                 return;
             }
 
@@ -209,11 +220,11 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
 
     // The model is ready: said on a bar rather than in the status bar, where the end of a long download is easily
     // missed, with the way to what the extension now does.
-    private static async Task ShowInstalledAsync()
+    private static async Task ShowInstalledAsync(string message)
     {
         InfoBarHandle? bar = null;
         bar = await InfoBars.ShowAsync(
-            UiText.ModelInstalled,
+            message,
             buttons: [],
             links: [UiText.HowToUseLink],
             async _ =>
@@ -229,7 +240,7 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
         // Nowhere to put a bar: the status bar says it, as it did before.
         if (bar is null)
         {
-            await ShowStatusAsync(UiText.ModelInstalled).ConfigureAwait(false);
+            await ShowStatusAsync(message).ConfigureAwait(false);
         }
     }
 
@@ -267,6 +278,14 @@ internal sealed class ModelSetupPrompt(EngineConnection connection)
         < 1073741824 => UiText.Format(
             UiText.SizeMegabytes, Math.Max(1, Math.Round(bytes / 1048576.0)).ToString("0", UiText.Culture)),
         _ => UiText.Format(UiText.SizeGigabytes, (bytes / 1073741824.0).ToString("0.0", UiText.Culture)),
+    };
+
+    // "huggingface.co and github.com", joined in the language of Visual Studio.
+    private static string DescribeHosts(IReadOnlyList<string> hosts) => hosts.Count switch
+    {
+        0 => string.Empty,
+        1 => hosts[0],
+        _ => UiText.Format(UiText.HostsJoined, string.Join(", ", hosts.Take(hosts.Count - 1)), hosts[hosts.Count - 1]),
     };
 
     private static string ToMegabytes(long bytes) =>

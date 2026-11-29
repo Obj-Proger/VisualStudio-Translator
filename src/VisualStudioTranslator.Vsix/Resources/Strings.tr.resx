@@ -206,6 +206,15 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Çevirmen'de aç</value>
   </data>
+  <data name="RuntimeOffer" xml:space="preserve">
+    <value>Visual Studio Translator'ın dil modelini çalıştıran programı ({0}) {1} adresinden indirmesi gerekiyor. Modelin kendisi zaten bu bilgisayarda. Kodunuzdan hiçbir şey gönderilmez.</value>
+  </data>
+  <data name="RuntimeInstalled" xml:space="preserve">
+    <value>Visual Studio Translator hazır. Belgeler üzerine gelindiğinde çevrilir.</value>
+  </data>
+  <data name="HostsJoined" xml:space="preserve">
+    <value>{0} ve {1}</value>
+  </data>
   <data name="HowToUseLink" xml:space="preserve">
     <value>Nasıl kullanılır</value>
   </data>

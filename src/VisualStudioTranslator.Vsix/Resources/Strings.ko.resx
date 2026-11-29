@@ -206,6 +206,15 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>번역기에서 열기</value>
   </data>
+  <data name="RuntimeOffer" xml:space="preserve">
+    <value>Visual Studio Translator가 언어 모델을 실행하는 프로그램({0})을 {1}에서 다운로드해야 합니다. 모델 자체는 이미 이 컴퓨터에 있습니다. 코드는 전송되지 않습니다.</value>
+  </data>
+  <data name="RuntimeInstalled" xml:space="preserve">
+    <value>Visual Studio Translator가 준비되었습니다. 마우스를 올리면 문서가 번역됩니다.</value>
+  </data>
+  <data name="HostsJoined" xml:space="preserve">
+    <value>{0} 및 {1}</value>
+  </data>
   <data name="HowToUseLink" xml:space="preserve">
     <value>사용 방법</value>
   </data>

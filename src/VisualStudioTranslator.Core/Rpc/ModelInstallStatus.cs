@@ -42,10 +42,17 @@ public sealed record ModelInstallStatus
     public long DoneBytes { get; init; }
 
     /// <summary>
-    /// The host a model comes from. Present before anything is downloaded, so the user can be
-    /// told where to before they agree.
+    /// The hosts the download would come from, one for each place there is something to fetch from. Present before
+    /// anything is downloaded, so the user can be told where from before they agree; the client joins them in its own
+    /// language.
     /// </summary>
-    public string? SourceHost { get; init; }
+    public IReadOnlyList<string> SourceHosts { get; init; } = [];
+
+    /// <summary>
+    /// The model is there and only the program that runs it is missing, as after that program has been removed or
+    /// changed with an update. The user is then not asked about a language model they already have.
+    /// </summary>
+    public bool RuntimeOnly { get; init; }
 
     /// <summary>A short, user-facing reason for <see cref="ModelInstallState.Failed"/> and the other unsuccessful states. Never contains any of the user's text.</summary>
     public string? Detail { get; init; }

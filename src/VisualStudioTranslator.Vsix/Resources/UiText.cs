@@ -136,6 +136,12 @@ internal static class UiText
 
     public static string OpenInTranslator => Get();
 
+    public static string RuntimeOffer => Get();
+
+    public static string RuntimeInstalled => Get();
+
+    public static string HostsJoined => Get();
+
     public static string HowToUseLink => Get();
 
     public static string HelpTitle => Get();

@@ -7,7 +7,7 @@ namespace VisualStudioTranslator.Engine.Tests.LocalTranslation;
 /// <summary>An installer for tests that records what it was asked and answers with a fixed status.</summary>
 internal sealed class FakeModelInstaller : IModelInstaller
 {
-    public ModelInstallStatus Status { get; set; } = new() { State = ModelInstallState.NotInstalled, SourceHost = "models.example.test" };
+    public ModelInstallStatus Status { get; set; } = new() { State = ModelInstallState.NotInstalled, SourceHosts = ["models.example.test"] };
 
     public List<LanguagePair> StatusRequests { get; } = [];
 

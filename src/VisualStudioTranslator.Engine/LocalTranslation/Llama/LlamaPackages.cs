@@ -102,9 +102,6 @@ internal static class LlamaCatalog
             97_817_664,
             "9eba819938efccfd6044f8af84e3bbfddc639a2bcf32ebc36420e6a649191919"));
 
-    /// <summary>The hosts the files come from, as the user is told before agreeing to the download.</summary>
-    public static string SourceHosts => $"{Quality.Source.Url.Host} and {Runtime.Source.Url.Host}";
-
     /// <summary>
     /// Where the draft model of the model at <paramref name="modelPath"/> lies: beside it, as
     /// "gemma-4-E4B-it.Q4_K_M.mtp.gguf" for "gemma-4-E4B-it.Q4_K_M.gguf". The server uses one when it is there.

@@ -206,6 +206,15 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>在翻译器中打开</value>
   </data>
+  <data name="RuntimeOffer" xml:space="preserve">
+    <value>Visual Studio Translator 需要从 {1} 下载运行语言模型的程序 ({0})。模型本身已在此计算机上。不会发送你的任何代码。</value>
+  </data>
+  <data name="RuntimeInstalled" xml:space="preserve">
+    <value>Visual Studio Translator 已就绪。悬停时即会翻译文档。</value>
+  </data>
+  <data name="HostsJoined" xml:space="preserve">
+    <value>{0} 和 {1}</value>
+  </data>
   <data name="HowToUseLink" xml:space="preserve">
     <value>使用说明</value>
   </data>

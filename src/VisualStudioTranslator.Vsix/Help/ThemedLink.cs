@@ -13,7 +13,8 @@ internal static class ThemedLink
 {
     public static Hyperlink Create(string text, Action click)
     {
-        Hyperlink link = new(new Run(text)) { TextDecorations = null, Cursor = Cursors.Hand };
+        // No dotted frame around it: the underline already shows where the keyboard's focus is.
+        Hyperlink link = new(new Run(text)) { TextDecorations = null, Cursor = Cursors.Hand, FocusVisualStyle = null };
         link.SetResourceReference(TextElement.ForegroundProperty, EnvironmentColors.ControlLinkTextBrushKey);
 
         void Underline() =>

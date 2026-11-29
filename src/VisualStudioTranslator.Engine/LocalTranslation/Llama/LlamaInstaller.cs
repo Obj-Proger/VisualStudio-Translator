@@ -97,8 +97,32 @@ internal sealed class LlamaInstaller(
         {
             State = ModelInstallState.NotInstalled,
             TotalBytes = BytesToDownload(),
-            SourceHost = LlamaCatalog.SourceHosts,
+            SourceHosts = HostsToDownloadFrom(),
+            RuntimeOnly = installation.IsModelInstalled,
         };
+    }
+
+    // Where the missing files come from: the user is told only of the places there is something to fetch from.
+    private string[] HostsToDownloadFrom()
+    {
+        List<string> hosts = [];
+
+        if (!File.Exists(installation.ModelPath))
+        {
+            hosts.Add(installation.Model.Source.Url.Host);
+        }
+
+        if (installation.DraftPath is { } draft && !File.Exists(draft))
+        {
+            hosts.Add(installation.Model.Draft!.Url.Host);
+        }
+
+        if (!installation.IsRuntimeInstalled)
+        {
+            hosts.Add(installation.Runtime.Source.Url.Host);
+        }
+
+        return [.. hosts.Distinct(StringComparer.OrdinalIgnoreCase)];
     }
 
     private long BytesToDownload() =>
@@ -328,7 +352,6 @@ internal sealed class LlamaInstaller(
                     State = _state,
                     TotalBytes = total,
                     DoneBytes = _finished + _current,
-                    SourceHost = LlamaCatalog.SourceHosts,
                     Detail = _detail,
                 };
             }
