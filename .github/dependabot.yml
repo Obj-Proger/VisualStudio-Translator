@@ -13,11 +13,14 @@ updates:
         patterns: ['*']
 
   - package-ecosystem: nuget
-    directory: /
-    # The extension's project builds only on Windows with the Visual Studio SDK, whose targets Dependabot, on Linux,
-    # cannot find. Its packages are updated by hand.
-    exclude-paths:
-      - src/VisualStudioTranslator.Vsix/**
+    # Each project but the extension's, by its own folder: from the root, Dependabot goes through the solution to the
+    # extension's project, which builds only on Windows with the Visual Studio SDK, whose targets it cannot find on
+    # Linux. That project's packages are updated by hand. The versions are in Directory.Packages.props either way.
+    directories:
+      - /src/VisualStudioTranslator.Core
+      - /src/VisualStudioTranslator.Engine
+      - /tests/VisualStudioTranslator.Core.Tests
+      - /tests/VisualStudioTranslator.Engine.Tests
     schedule:
       interval: weekly
     commit-message:
