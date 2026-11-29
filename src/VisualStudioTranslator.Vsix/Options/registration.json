@@ -76,7 +76,8 @@
     },
     "visualStudioTranslator.general": {
       "title": "@VisualStudioTranslator.Vsix.Resources.Strings:SettingsGeneral;..\\VisualStudioTranslator.Vsix.dll",
-      "order": 0
+      "order": 0,
+      "legacyOptionPageId": "0bd859d0-9ad5-4721-a5af-b0940d7192aa"
     },
     "visualStudioTranslator.localModel": {
       "title": "@VisualStudioTranslator.Vsix.Resources.Strings:SettingsLocalTranslation;..\\VisualStudioTranslator.Vsix.dll",

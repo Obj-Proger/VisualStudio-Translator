@@ -77,11 +77,6 @@ internal sealed class TranslatorOptions
         _package = package;
     }
 
-    /// <summary>
-    /// Whether the settings are shown in Unified Settings, as in Visual Studio 2026, rather than on the classic page.
-    /// </summary>
-    public bool UsesUnifiedSettings => TryReadUnified(string.Empty) is not null;
-
     public async Task<TranslatorSettings> ReadAsync(CancellationToken cancellationToken)
     {
         Snapshot? last = Volatile.Read(ref _last);

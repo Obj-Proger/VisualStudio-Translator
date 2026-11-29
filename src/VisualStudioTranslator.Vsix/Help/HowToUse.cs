@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.Design;
-using Microsoft.VisualStudio;
-using Microsoft.VisualStudio.Shell;
+﻿using Microsoft.VisualStudio.Shell;
 using VisualStudioTranslator.Vsix.Options;
 using VisualStudioTranslator.Vsix.Service;
 using VisualStudioTranslator.Vsix.Setup;
@@ -61,9 +59,7 @@ internal static class HowToUse
         }
     }
 
-    // The classic page where it is shown. Unified Settings has no documented way to be opened at a category of its
-    // own, and asking for the classic page there opens the old Options dialog without it, so there the settings window
-    // is opened as Tools > Options opens it, and the help text says where in it to look.
+    // The classic page, or, where Unified Settings is on, the category registration.json puts in its place.
     private static void OpenSettings()
     {
         ThreadHelper.ThrowIfNotOnUIThread();
@@ -74,17 +70,7 @@ internal static class HowToUse
             return;
         }
 
-        if (!TranslatorOptions.Shared.UsesUnifiedSettings)
-        {
-            package.ShowOptionPage(typeof(GeneralOptionsPage));
-            return;
-        }
-
-        if (((IServiceProvider)package).GetService(typeof(IMenuCommandService)) is IMenuCommandService commands)
-        {
-            commands.GlobalInvoke(
-                new CommandID(VSConstants.GUID_VSStandardCommandSet97, (int)VSConstants.VSStd97CmdID.ToolsOptions));
-        }
+        package.ShowOptionPage(typeof(GeneralOptionsPage));
     }
 
     // Forgets every "don't ask again", in the file and in this session, so the next translation that needs the model
