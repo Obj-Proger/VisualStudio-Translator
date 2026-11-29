@@ -106,7 +106,7 @@
   </data>
   <data name="ModelOffer" xml:space="preserve">
     <value>Visual Studio Translator can translate documentation into {0} entirely on this computer. That needs a one-time download of a language model ({1}) from {2}, which then serves every language. Nothing from your code is sent.</value>
-    <comment>{0}: the language's own name; {1}: a size such as 'about 5.0 GB'; {2}: the host the model comes from.</comment>
+    <comment>{0}: the language's own name; {1}: a size such as 'about 5.0 GB'; {2}: the hosts it comes from, already joined.</comment>
   </data>
   <data name="DownloadButton" xml:space="preserve">
     <value>Download</value>
@@ -212,6 +212,18 @@
   </data>
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Open in Translator</value>
+  </data>
+  <data name="RuntimeOffer" xml:space="preserve">
+    <value>Visual Studio Translator needs to download the program that runs its language model ({0}) from {1}. The model itself is already on this computer. Nothing from your code is sent.</value>
+    <comment>Offered instead of ModelOffer when the model is there and only the program that runs it is missing. {0}: a size such as 'about 36 MB'; {1}: the hosts it comes from, already joined.</comment>
+  </data>
+  <data name="RuntimeInstalled" xml:space="preserve">
+    <value>Visual Studio Translator is ready. Documentation is translated as you hover.</value>
+    <comment>Said instead of ModelInstalled when only the program that runs the model was downloaded.</comment>
+  </data>
+  <data name="HostsJoined" xml:space="preserve">
+    <value>{0} and {1}</value>
+    <comment>Joins the last two hosts a download comes from: {0} the ones before, {1} the last.</comment>
   </data>
   <data name="HowToUseLink" xml:space="preserve">
     <value>How to use</value>

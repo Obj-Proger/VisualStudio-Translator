@@ -206,6 +206,15 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Открыть в переводчике</value>
   </data>
+  <data name="RuntimeOffer" xml:space="preserve">
+    <value>Visual Studio Translator нужно скачать программу, которая запускает языковую модель ({0}), с {1}. Сама модель уже есть на этом компьютере. Ваш код никуда не отправляется.</value>
+  </data>
+  <data name="RuntimeInstalled" xml:space="preserve">
+    <value>Visual Studio Translator готов к работе. Документация переводится при наведении указателя.</value>
+  </data>
+  <data name="HostsJoined" xml:space="preserve">
+    <value>{0} и {1}</value>
+  </data>
   <data name="HowToUseLink" xml:space="preserve">
     <value>Как пользоваться</value>
   </data>

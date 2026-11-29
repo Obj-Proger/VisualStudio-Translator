@@ -206,6 +206,15 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Otwórz w Tłumaczu</value>
   </data>
+  <data name="RuntimeOffer" xml:space="preserve">
+    <value>Visual Studio Translator musi pobrać z {1} program, który uruchamia model językowy ({0}). Sam model jest już na tym komputerze. Nic z Twojego kodu nie jest wysyłane.</value>
+  </data>
+  <data name="RuntimeInstalled" xml:space="preserve">
+    <value>Visual Studio Translator jest gotowy. Dokumentacja jest tłumaczona po wskazaniu kursorem.</value>
+  </data>
+  <data name="HostsJoined" xml:space="preserve">
+    <value>{0} i {1}</value>
+  </data>
   <data name="HowToUseLink" xml:space="preserve">
     <value>Jak używać</value>
   </data>

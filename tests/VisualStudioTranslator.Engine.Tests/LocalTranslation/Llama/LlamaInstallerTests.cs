@@ -133,8 +133,39 @@ public sealed class LlamaInstallerTests : IDisposable
 
         status.State.Should().Be(ModelInstallState.NotInstalled);
         status.TotalBytes.Should().Be(_archive.Length + _model.Length);
-        status.SourceHost.Should().NotBeNullOrEmpty();
+        status.SourceHosts.Should().Equal(ModelAddress.Host, RuntimeAddress.Host);
+        status.RuntimeOnly.Should().BeFalse();
         _network.Requests.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task GetStatusAsync_OnlyTheServerMissing_SaysSoAndNamesOnlyWhereItComesFrom()
+    {
+        LlamaInstallation installation = InstallationWithDraft();
+        Directory.CreateDirectory(Path.GetDirectoryName(installation.ModelPath)!);
+        File.WriteAllBytes(installation.ModelPath, _model);
+        File.WriteAllBytes(installation.DraftPath!, _draft);
+        using LlamaInstaller installer = Installer(installation);
+
+        ModelInstallStatus status = await installer.GetStatusAsync(EnglishToRussian, Token);
+
+        status.State.Should().Be(ModelInstallState.NotInstalled);
+        status.RuntimeOnly.Should().BeTrue();
+        status.TotalBytes.Should().Be(_archive.Length);
+        status.SourceHosts.Should().Equal(RuntimeAddress.Host);
+    }
+
+    [Fact]
+    public async Task GetStatusAsync_OnlyTheModelMissing_NamesOnlyWhereItComesFrom()
+    {
+        LlamaInstallation installation = Installation();
+        InstallRuntimeByHand(installation);
+        using LlamaInstaller installer = Installer(installation);
+
+        ModelInstallStatus status = await installer.GetStatusAsync(EnglishToRussian, Token);
+
+        status.RuntimeOnly.Should().BeFalse();
+        status.SourceHosts.Should().Equal(ModelAddress.Host);
     }
 
     [Fact]

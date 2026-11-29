@@ -206,6 +206,15 @@
   <data name="OpenInTranslator" xml:space="preserve">
     <value>Otevřít v Překladači</value>
   </data>
+  <data name="RuntimeOffer" xml:space="preserve">
+    <value>Visual Studio Translator potřebuje z {1} stáhnout program, který spouští jazykový model ({0}). Samotný model už v tomto počítači je. Z vašeho kódu se nic neodesílá.</value>
+  </data>
+  <data name="RuntimeInstalled" xml:space="preserve">
+    <value>Visual Studio Translator je připravený. Dokumentace se překládá při najetí myší.</value>
+  </data>
+  <data name="HostsJoined" xml:space="preserve">
+    <value>{0} a {1}</value>
+  </data>
   <data name="HowToUseLink" xml:space="preserve">
     <value>Jak používat</value>
   </data>

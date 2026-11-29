@@ -157,7 +157,8 @@ public sealed class NamedPipeRpcServerTests
                 State = ModelInstallState.Installing,
                 TotalBytes = 41_000_000,
                 DoneBytes = 12_345_678,
-                SourceHost = "models.example.test",
+                SourceHosts = ["models.example.test", "files.example.test"],
+                RuntimeOnly = true,
                 Detail = null,
             },
         };
@@ -171,7 +172,8 @@ public sealed class NamedPipeRpcServerTests
                 status.State.Should().Be(ModelInstallState.Installing);
                 status.TotalBytes.Should().Be(41_000_000);
                 status.DoneBytes.Should().Be(12_345_678);
-                status.SourceHost.Should().Be("models.example.test");
+                status.SourceHosts.Should().Equal("models.example.test", "files.example.test");
+                status.RuntimeOnly.Should().BeTrue();
                 status.Detail.Should().BeNull();
             },
             installer: installer);
