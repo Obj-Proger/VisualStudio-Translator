@@ -56,4 +56,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $vsix = Get-ChildItem src/VisualStudioTranslator.Vsix/bin/Release/net48/*.vsix | Select-Object -First 1
-          gh release create $env:GITHUB_REF_NAME $vsix.FullName --title "Visual Studio Translator $env:VERSION" --notes-file release-notes.md
+
+          # A tag pushed again (moved to another commit, say) runs this once more: its release is then brought up
+          # to date, its .vsix replaced by the one just built, rather than the run failing on a release that is
+          # already there. The Marketplace keeps the .vsix uploaded to it until a new one is.
+          $PSNativeCommandUseErrorActionPreference = $false
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:GITHUB_REF_NAME $vsix.FullName --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release edit $env:GITHUB_REF_NAME --title "Visual Studio Translator $env:VERSION" --notes-file release-notes.md
+          }
+          else {
+            gh release create $env:GITHUB_REF_NAME $vsix.FullName --title "Visual Studio Translator $env:VERSION" --notes-file release-notes.md
+          }
